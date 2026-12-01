@@ -676,28 +676,8 @@ code{overflow-wrap:anywhere}
  <div class="grid2"><div class="panel"><p class="disp" style="font-size:40px;margin:0">Archivo Black</p><p class="mute">Headlines and logo. Always sentence case.</p></div><div class="panel"><p style="font-size:24px;font-weight:700;margin:0">DM Sans</p><p class="mute">Body text, buttons and labels. Regular 400 and Bold 700.</p></div></div>
  <h2 style="margin-top:40px">Voice</h2>
  <p>Like a mate daring you to go: warm, cheeky, never sneery. Say "Try" a lot. Short sentences. Celebrate being a beginner. Avoid "bucket list", "once in a lifetime" and "adrenaline junkie".</p>
- <p><a class="btn" href="#launch">Open the launch kit</a></p>
 </div></div></section>
 
-<section class="view legal" data-view="launch"><div class="band"><div class="page">
- <div class="note">This page is for you, the owner. Remove it before the site goes public.</div>
- <h1 style="font-size:44px">Launch kit: getting live on Shopify</h1>
- <h2>1. Set up the business basics</h2><ul><li>Register Brave Thursday Ltd at Companies House, open a business bank account, and pay the ICO data protection fee.</li><li>File the BRAVE THURSDAY trade mark (classes 41, 35, 39 and 9).</li><li>Set up hello@ and privacy@bravethursday.com email addresses.</li></ul>
- <h2>2. Create your Shopify store</h2><ul><li>Start a Shopify plan, then go to Settings → Domains and connect bravethursday.com.</li><li>Settings → Customer accounts: turn on <b>customer accounts</b> (the passwordless 6-digit code login, which matches this site's login page).</li><li>Settings → Payments: turn on Shopify Payments, Apple Pay and Google Pay.</li><li>Settings → Policies: paste in the Terms, Privacy and Refund text from this site.</li></ul>
- <h2>3. Map the site to Shopify</h2>
- <div class="scroll"><table class="stack"><thead><tr><th>On this site</th><th>In Shopify</th></tr></thead><tbody>
- <tr><td>Each experience</td><td>A product. Dates and times are variants, or are handled by a booking app.</td></tr>
- <tr><td>Categories (Try a musical…)</td><td>Collections</td></tr>
- <tr><td>Nerve rating, city, solo-friendly, partner</td><td>Product metafields: custom.nerve, custom.city, custom.solo, custom.partner</td></tr>
- <tr><td>Gift Dares</td><td>Products. Gift cards are Shopify's built-in gift card products.</td></tr>
- <tr><td>Redeem a gift</td><td>Gift card codes applied at checkout</td></tr>
- <tr><td>Log in / account</td><td>Shopify customer accounts</td></tr>
- <tr><td>Partner login and dashboard</td><td>A multi-vendor marketplace app, or a custom partner portal at partners.bravethursday.com</td></tr></tbody></table></div>
- <h2>4. Choose your apps</h2><ul><li><b>Booking and calendar app:</b> for date and time slots, capacity limits and reminders.</li><li><b>Marketplace / multi-vendor app:</b> for partner logins, commission and payouts.</li><li><b>Email:</b> Shopify Email or Klaviyo for the Thursday Drop.</li><li><b>Reviews:</b> verified-buyer reviews only.</li><li><b>Cookie consent:</b> Shopify's customer privacy banner.</li></ul>
- <h2>5. Bring the design across</h2><ul><li>Option A (easiest): start from a free Shopify theme, then set fonts to Archivo Black and DM Sans, set the colours from the Brand kit, upload the logos, and rebuild these sections with the theme editor.</li><li>Option B (pixel-perfect): give this site's files to a Shopify developer, or ask an AI coding tool, to turn each section into a Shopify theme section (Liquid), using the product data from step 3.</li></ul>
- <h2>6. Switch on the AI features</h2><ul><li>Matchmaker, Gift Finder and natural-language search: connect an AI model through a small custom app or a Shopify app. It reads your products and metafields and returns picks.</li><li>Help bot: a support app that answers from your Terms and FAQ.</li><li>Partner listing writer: built into your partner portal.</li></ul>
- <h2>7. Before you press go</h2><ul><li>Fill in every highlighted detail in the legal pages and have a solicitor review them.</li><li>Run a test booking, a gift purchase and a gift redemption.</li><li>Claim @bravethursday on Instagram, TikTok and Facebook, and connect Shopify's Facebook &amp; Instagram app.</li></ul>
-</div></div></section>
 
 </main>
 
@@ -1027,7 +1007,7 @@ function openBag(){renderBag();$('#bag').classList.add('on');$('#scrim').classLi
 function setArea(c){area=c;store.set('area',c);$('#areaName').textContent=c;renderHome();closeAll();toast('Showing experiences in '+c)}
 
 /* ---------- router ---------- */
-const TITLES={home:'Brave Thursday | Try something new',experiences:'Experiences',gifts:'Gifts',matchmaker:'Matchmaker',redeem:'Redeem a gift',login:'Log in',account:'Your account',partners:'For partners','partner-login':'Partner login','partner-dashboard':'Partner dashboard',about:'About us',help:'Help',contact:'Contact',terms:'Terms and conditions',privacy:'Privacy policy',cookies:'Cookie policy',refunds:'Refunds and rebooking','partner-terms':'Partner terms',accessibility:'Accessibility',brand:'Brand kit',launch:'Launch kit'};
+const TITLES={home:'Brave Thursday | Try something new',experiences:'Experiences',gifts:'Gifts',matchmaker:'Matchmaker',redeem:'Redeem a gift',login:'Log in',account:'Your account',partners:'For partners','partner-login':'Partner login','partner-dashboard':'Partner dashboard',about:'About us',help:'Help',contact:'Contact',terms:'Terms and conditions',privacy:'Privacy policy',cookies:'Cookie policy',refunds:'Refunds and rebooking','partner-terms':'Partner terms',accessibility:'Accessibility',brand:'Brand kit'};
 const ANCHORS={packages:'gifts',finder:'gifts',apply:'partners'};
 function route(){
  let h=location.hash.slice(1)||'home';
