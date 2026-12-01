@@ -1,0 +1,9 @@
+BRAVE THURSDAY: COLOUR PALETTE
+Name              HEX       RGB            CMYK (approx.)
+Brave Red         #FF4A1C   255 74 28      0 71 89 0
+Thursday Yellow   #FFD23F   255 210 63     0 18 75 0
+Ink               #17120F   23 18 15       0 22 35 91
+Bubblegum Pink    #FFB3D1   255 179 209    0 30 18 0
+White             #FFFFFF   255 255 255    0 0 0 0
+Cream (support)   #FFF6F0   255 246 240    0 4 6 0
+CMYK values are converted from RGB. Proof them before you print.

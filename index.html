@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brave Thursday</title>
+<meta name="description" content="Brave Thursday — try something new. Beginner-friendly experiences near you: musicals, dance classes, jousting, pottery and hundreds more. Gifts that aren't boring.">
+<link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheeky, warm, encouraging — a mate daring you to go.
+   IDEA: a ticket stub / dare card you pocket on a Thursday.
+   PICTURE: a fanned stack of tilted dare tickets with a yellow spark, on a tomato-red field.
+   COLOUR and TYPE: tomato red #FF4A1C dominant, ink support, sunshine yellow accent, pink for gifts; Archivo Black + DM Sans.
+   LAYOUT: full-bleed colour bands, chunky rounded cards, sticker-style tilts used sparingly. */
+:root{color-scheme:light dark;--red:#FF4A1C;--yel:#FFD23F;--ink:#17120F;--pink:#FFB3D1;--wht:#fff;
+--bg:light-dark(#fff,#17120F);--fg:light-dark(#17120F,#FFF6F0);--card:light-dark(#fff,#221b17);--line:light-dark(#EBE3DD,#3a302a);--mute:light-dark(#5b524d,#cbbfb7);--tint:light-dark(#FFF0E9,#241c18);--shadow:0 2px 0 var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Archivo Black",system-ui,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,84px)}h2{font-size:clamp(30px,4.2vw,48px)}h3{font-size:22px;line-height:1.15}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.b-red{background:var(--red);color:var(--ink)}.b-yel{background:var(--yel);color:var(--ink)}.b-ink{background:var(--ink);color:#FFF6F0}.b-pink{background:var(--pink);color:var(--ink)}.b-tint{background:var(--tint)}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:60ch}
+.mute{color:var(--mute)}.small{font-size:14px}.tiny{font-size:13px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* buttons + inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:700 16px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.y{background:var(--yel);color:var(--ink)}.btn.r{background:var(--red);color:var(--ink)}.btn.w{background:#fff;color:var(--ink)}.btn.o{background:transparent;color:inherit;border-color:currentColor}.btn.sm{min-height:40px;padding:0 16px;font-size:15px}.btn.full{width:100%}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+input,select,textarea{font:16px "DM Sans",sans-serif;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);width:100%}
+textarea{min-height:96px;resize:vertical}
+label{font-weight:700;font-size:15px;display:block;margin:0 0 6px}
+.field{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+.chip{text-decoration:none;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:700 14px "DM Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.b-ink .chip[aria-pressed=true]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line)}
+.topin{display:flex;align-items:center;gap:18px;min-height:72px;padding:0 max(3vw,14px)}
+.logo{display:block;color:var(--fg);flex:none}.logo svg{height:38px;width:auto;display:block}
+nav.main{display:flex;gap:4px;margin-left:12px}
+nav.main a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:700}
+nav.main a:hover,nav.main a.on{background:var(--tint)}
+nav.main a.giftnav{background:var(--pink);color:var(--ink)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+.ib{min-width:44px;min-height:44px;border-radius:999px;border:0;background:transparent;color:var(--fg);display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:700 15px "DM Sans",sans-serif;text-decoration:none;position:relative;padding:0 10px}
+.ib:hover{background:var(--tint)}
+.count{position:absolute;top:2px;right:0;background:var(--red);color:var(--ink);font-size:12px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.menu-btn{display:none}
+.mnav{display:none;padding:8px max(3vw,14px) 18px;border-top:2px solid var(--line)}
+.mnav a{display:block;padding:12px 4px;font-weight:700;text-decoration:none;font-size:18px}
+.mnav.open{display:block}
+@media(max-width:960px){nav.main{display:none}.menu-btn{display:inline-flex}.hide-m{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{color:#fff;margin-bottom:.25em}
+.rot{display:inline-block;background:var(--yel);color:var(--ink);padding:0 .18em;border-radius:.18em;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--ink)}
+.rot.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotate(-2deg) translateY(.3em);opacity:0}100%{transform:rotate(-2deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.rot.flip{animation:none}.btn{transition:none}}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:8px;box-shadow:6px 6px 0 var(--ink);margin-top:26px;max-width:640px}
+.search input{border:0;background:transparent;color:var(--ink);min-height:52px}
+.search input:focus-visible{box-shadow:none;outline:0}
+.search:focus-within{outline:3px solid var(--yel)}
+.parsed{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.parsed span.p{background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px}
+.hero .chips{margin-top:16px}
+.tickets{position:relative;height:clamp(340px,40vw,480px)}
+.tk{position:absolute;width:min(42%,240px);aspect-ratio:3/4;border-radius:22px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:22px;display:flex;flex-direction:column-reverse;justify-content:space-between;color:var(--ink);text-decoration:none;
+ -webkit-mask:radial-gradient(circle 14px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 14px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;transition:transform .2s}
+.tk:hover{transform:rotate(0) translateY(-6px)!important}
+.tk svg.i{width:72px;height:72px;stroke-width:1.6;align-self:flex-start}
+.tk .disp{font-size:clamp(20px,2vw,26px);margin:0;max-width:62%}
+.tk .meta{border-top:3px dashed var(--ink);padding-top:10px;margin-top:10px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.tk1{background:var(--yel);left:0;top:2%;transform:rotate(-8deg)}
+.tk2{background:var(--pink);left:29%;top:12%;transform:rotate(2deg)}
+.tk3{background:#fff;left:58%;top:24%;transform:rotate(9deg)}
+.burst{fill:currentColor;z-index:3;position:absolute;width:110px;height:110px;left:-2%;bottom:-2%;color:#fff;filter:drop-shadow(4px 4px 0 var(--ink));animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.burst{animation:none}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.tickets{height:340px;max-width:460px;width:100%;margin:0 auto}.tk{width:42%;padding:14px}.tk svg.i{width:48px;height:48px}.burst{width:72px;height:72px}}
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head p{margin:0;max-width:56ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.tile{position:relative;border:3px solid var(--ink);border-radius:22px;padding:18px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;cursor:pointer;text-align:left;font:inherit}
+.tile:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.tile svg.i{width:46px;height:46px;stroke-width:1.8}
+.tile .disp{font-size:22px;margin:0}
+.tile .n{font-size:14px;font-weight:700}
+.c-red{background:var(--red)}.c-yel{background:var(--yel)}.c-pink{background:var(--pink)}.c-ink{background:var(--ink);color:#fff}.c-wht{background:#fff}
+.tile.c-ink{color:#fff;border-color:var(--ink)}
+:root[data-theme=dark] .tile,:root[data-theme=dark] .tk{border-color:#000}
+.diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.diff div{border-top:3px solid currentColor;padding-top:16px}
+.diff h3{font-size:20px}
+.diff svg.i{width:36px;height:36px;color:var(--red);margin-bottom:8px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{position:relative;height:150px;display:grid;place-items:center;color:var(--ink);border-bottom:2px solid var(--line)}
+.card .art svg.i{width:68px;height:68px;stroke-width:1.5}
+.card .art .when{position:absolute;left:12px;top:12px;background:#fff;color:var(--ink);border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+.heart{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.heart[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:19px;margin:0}
+.card a.t{text-decoration:none}.card a.t:hover{text-decoration:underline}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-weight:700;font-size:19px;white-space:nowrap}
+.nerve{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;white-space:nowrap}
+.nerve svg{width:16px;height:16px;fill:var(--line);stroke:none}
+.nerve svg.on{fill:var(--red)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--tint);white-space:nowrap}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:22px;text-align:center}
+/* matchmaker */
+.mm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.q{margin-bottom:20px}.q>label{font-size:17px;margin-bottom:10px}
+.ai{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px;background:var(--yel);color:var(--ink)}
+.ai svg{color:var(--red)}
+.ai svg{width:14px;height:14px;fill:currentColor}
+.picks{display:grid;gap:12px}
+.pick{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:12px;border:2px solid var(--ink)}
+.pick .sq{width:72px;height:72px;border-radius:14px;display:grid;place-items:center;border:2px solid var(--ink)}
+.pick .sq svg{width:38px;height:38px}
+.pick .why{font-size:14px;color:#5b524d}
+@media(max-width:820px){.mm{grid-template-columns:1fr}}
+@media(max-width:460px){.pick{grid-template-columns:56px minmax(0,1fr)}.pick .sq{width:56px;height:56px}.pick .btn{grid-column:1/-1}}
+/* gifts */
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.gift{border:3px solid var(--ink);border-radius:24px;padding:22px;color:var(--ink);display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--ink);position:relative}
+.gift .disp{font-size:26px;margin:0}
+.gift .gp{font-family:"Archivo Black",sans-serif;font-size:30px}
+.gift ul{margin:0;padding-left:18px;font-size:15px}
+.gift .flag{position:absolute;top:-14px;right:16px;background:var(--ink);color:var(--yel);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.gift .btn{margin-top:auto}
+.dare{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:26px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg);max-width:420px}
+.dare .disp{font-size:34px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.steps div{background:rgba(255,255,255,.06);border-radius:22px;padding:22px;border:2px solid #3a302a}
+.steps svg.i{width:40px;height:40px;color:var(--red)}
+/* pages */
+.view{display:none}.view.on{display:block}
+.page{max-width:860px;margin:0 auto}
+.legal h2{font-size:24px;margin-top:1.6em}.legal h3{font-size:18px;margin-top:1.2em}
+.legal p,.legal li{max-width:72ch}.legal li{margin-bottom:6px}
+mark.fill{background:var(--yel);color:var(--ink);padding:0 4px;border-radius:4px}
+.note{border:2px dashed var(--red);border-radius:16px;padding:14px 18px;margin:0 0 26px;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.toc a{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--tint);text-decoration:none}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}
+.tabs button{flex:none}
+details{border-bottom:2px solid var(--line);padding:14px 0}
+summary{font-weight:700;font-size:17px;cursor:pointer;min-height:32px}
+details p{margin:10px 0 0}
+.detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:start}
+.detail .art{height:300px;border-radius:24px;border:3px solid var(--ink);display:grid;place-items:center;color:var(--ink);margin-bottom:22px}
+.detail .art svg.i{width:120px;height:120px;stroke-width:1.3}
+.book{position:sticky;top:92px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--tint);border-radius:14px;padding:10px 14px;font-size:14px}.facts b{display:block;font-size:16px}
+@media(max-width:820px){.detail{grid-template-columns:1fr}.book{position:static}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpis div{background:var(--tint);border-radius:18px;padding:16px}.kpis b{display:block;font-family:"Archivo Black",sans-serif;font-size:30px;font-weight:400}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
+.stamp{aspect-ratio:1;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:12px;font-weight:700;padding:8px;color:var(--mute)}
+.stamp svg.i{width:30px;height:30px;margin:0 auto 2px;display:block}
+.stamp.got{border:3px solid var(--ink);background:var(--yel);color:var(--ink);transform:rotate(-8deg)}
+.brandg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.brandg figure{margin:0;border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.brandg img{display:block;width:100%;height:160px;object-fit:contain;background:#fff;padding:16px}
+.brandg figcaption{padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw div{border-radius:18px;padding:70px 14px 12px;border:2px solid var(--line);font-weight:700;font-size:14px}
+/* footer */
+footer{background:var(--ink);color:#FFF6F0;padding:clamp(40px,6vw,72px) max(5vw,16px) 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:28px}
+footer h4{font:700 15px "DM Sans",sans-serif;margin:0 0 12px;color:var(--yel)}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:8px}
+footer a{text-decoration:none;opacity:.9}footer a:hover{text-decoration:underline;opacity:1}
+footer .logo{color:#fff}footer .logo svg{height:44px}
+.legalline{border-top:1px solid #3a302a;margin-top:36px;padding-top:20px;font-size:13px;opacity:.8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+/* drawers, dialogs */
+.scrim{position:fixed;inset:0;background:rgba(23,18,15,.5);z-index:60;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:61;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;border-left:3px solid var(--ink)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:2px solid var(--line)}
+.dh h3{margin:0}
+.db{padding:16px 20px;overflow:auto;flex:1}
+.df{padding:16px 20px;border-top:2px solid var(--line)}
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
+.li .sq{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:var(--ink)}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-size:18px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;background:var(--bg);border:3px solid var(--ink);border-radius:24px;z-index:62;padding:24px;display:none;box-shadow:8px 8px 0 var(--ink)}
+.modal.on{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:80;display:none;max-width:calc(100% - 24px)}
+.toast.on{display:block}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:620px;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:18px;z-index:70;box-shadow:6px 6px 0 var(--ink);display:none}
+.cookie.on{display:block}
+.cookie .row{justify-content:flex-start;margin-top:10px}
+/* help bot */
+.botbtn{position:fixed;right:16px;bottom:16px;z-index:50;box-shadow:4px 4px 0 var(--ink)}
+.bot{position:fixed;right:16px;bottom:84px;width:min(380px,calc(100% - 32px));height:min(520px,calc(100% - 120px));background:var(--bg);border:3px solid var(--ink);border-radius:22px;z-index:55;display:none;flex-direction:column;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.bot.on{display:flex}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px}
+.msg.b{background:var(--tint);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.u{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+:root[data-theme=dark] .msg.u{background:var(--yel);color:var(--ink)}
+.botf{display:flex;gap:8px;padding:10px;border-top:2px solid var(--line)}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .art,:root:not([data-theme=light]) .card{border-color:#3a302a}}
+
+@media(max-width:600px){.logo svg{height:28px}.topin{gap:8px}.ib{padding:0 6px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:132px;padding:14px}.tile .disp{font-size:18px}.tile svg.i{width:36px;height:36px}}
+@media(max-width:600px){.tk .disp{font-size:17px}.tk .meta{font-size:13px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12.0 1.0L14.5 5.9L19.8 4.2L18.1 9.5L23.0 12.0L18.1 14.5L19.8 19.8L14.5 18.1L12.0 23.0L9.5 18.1L4.2 19.8L5.9 14.5L1.0 12.0L5.9 9.5L4.2 4.2L9.5 5.9Z"/></symbol>
+<symbol id="i-theatre" viewBox="0 0 24 24"><path d="M4 4h16v6a8 8 0 0 1-16 0z"/><path d="M8 9h2M14 9h2M9 13.5q3 2.5 6 0"/></symbol>
+<symbol id="i-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></symbol>
+<symbol id="i-dance" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M11 21l2-6-3-3 2-5 4 3h3M10 12l-4 1M13 15l3 6"/></symbol>
+<symbol id="i-joust" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 7v10M8 11h8"/></symbol>
+<symbol id="i-make" viewBox="0 0 24 24"><path d="M9 3h6M10 3c0 3-4 4-4 9a6 6 0 0 0 12 0c0-5-4-6-4-9M6.5 12h11"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M12 14v7M12 3v11M8.5 4.5C7 8 9 13 12 14c3-1 5-6 3.5-9.5C14.5 2.5 9.5 2.5 8.5 4.5z"/></symbol>
+<symbol id="i-outdoors" viewBox="0 0 24 24"><path d="M2 20l7-11 4 6 3-4 6 9z"/><circle cx="17" cy="5" r="2"/></symbol>
+<symbol id="i-comedy" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></symbol>
+<symbol id="i-wellness" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l8-8"/></symbol>
+<symbol id="i-thrill" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-random" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9C10 5 6 5 6 8c0 1 1 1 2 1M12 9c2-4 6-4 6-1 0 1-1 1-2 1"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3 3-5 6-5s5.5 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-stamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+</defs>
+<symbol id="bt-logo" viewBox="0 0 960 150"><path d="M70.00,32.00 L80.56,52.50 L102.53,45.47 L95.50,67.44 L116.00,78.00 L95.50,88.56 L102.53,110.53 L80.56,103.50 L70.00,124.00 L59.44,103.50 L37.47,110.53 L44.50,88.56 L24.00,78.00 L44.50,67.44 L37.47,45.47 L59.44,52.50Z" fill="#FF4A1C" stroke="#17120F" stroke-width="6" stroke-linejoin="round" transform="rotate(12 70 78)"/><path d="M180.8 58.0Q191.5 58.0 197.3 64.95Q203.1 71.9 203.1 85.5Q203.1 99.2 197.3 106.2Q191.5 113.2 180.8 113.2Q169.8 113.2 164.0 104.5L162.3 112.0H146.1V39.5H166.0V64.1Q171.7 58.0 180.8 58.0ZM165.8 84.0V87.3Q165.8 92.3 168.0 95.4Q170.2 98.5 174.6 98.5Q183.2 98.5 183.2 88.3V83.0Q183.2 72.69999999999999 174.6 72.69999999999999Q170.2 72.69999999999999 168.0 75.85Q165.8 79.0 165.8 84.0ZM248.7 59.099999999999994V75.8H242.29999999999998Q236.1 75.8 233.35 79.0Q230.6 82.2 230.6 88.5V112.0H210.7V59.199999999999996H227.0L228.29999999999998 67.19999999999999Q230.1 62.599999999999994 234.0 60.25Q237.89999999999998 57.9 242.79999999999998 57.9Q245.1 57.9 246.89999999999998 58.45Q248.7 59.0 248.7 59.099999999999994ZM306.5 75.19999999999999V95.8Q306.5 97.5 307.3 98.6Q308.1 99.7 309.70000000000005 99.7H313.3V111.2Q313.0 111.4 311.75 111.85Q310.5 112.3 308.20000000000005 112.75Q305.90000000000003 113.2 302.90000000000003 113.2Q297.1 113.2 293.35 111.45Q289.6 109.7 288.20000000000005 106.6Q284.40000000000003 109.6 279.70000000000005 111.4Q275.0 113.2 268.70000000000005 113.2Q250.10000000000002 113.2 250.10000000000002 98.4Q250.10000000000002 90.7 254.25000000000003 86.65Q258.40000000000003 82.6 266.20000000000005 81.1Q274.0 79.6 286.6 79.6V77.0Q286.6 73.9 284.45000000000005 72.3Q282.3 70.69999999999999 278.90000000000003 70.69999999999999Q275.8 70.69999999999999 273.55 71.8Q271.3 72.9 271.3 75.3V75.69999999999999H251.70000000000002Q251.60000000000002 75.19999999999999 251.60000000000002 74.3Q251.60000000000002 66.8 258.75 62.4Q265.90000000000003 58.0 279.20000000000005 58.0Q291.3 58.0 298.9 62.05Q306.5 66.1 306.5 75.19999999999999ZM270.0 95.8Q270.0 100.8 276.8 100.8Q280.70000000000005 100.8 283.65000000000003 98.69999999999999Q286.6 96.6 286.6 93.5V89.0Q278.1 89.0 274.05 90.85Q270.0 92.7 270.0 95.8ZM331.8 112.0 311.8 59.199999999999996H333.2L342.90000000000003 92.1H343.6L353.3 59.199999999999996H372.90000000000003L352.70000000000005 112.0ZM434.0 85.6V89.0H394.4Q394.4 94.7 396.95 97.6Q399.5 100.5 405.0 100.5Q410.0 100.5 412.35 98.4Q414.7 96.3 414.7 92.8H434.0Q434.0 102.4 426.7 107.80000000000001Q419.4 113.2 405.4 113.2Q390.7 113.2 382.6 106.35Q374.5 99.5 374.5 85.6Q374.5 72.0 382.4 65.0Q390.29999999999995 58.0 404.2 58.0Q418.7 58.0 426.35 64.8Q434.0 71.6 434.0 85.6ZM394.5 79.6H413.9Q413.9 75.5 411.54999999999995 73.1Q409.2 70.69999999999999 405.0 70.69999999999999Q395.59999999999997 70.69999999999999 394.5 79.6ZM508.1 59.199999999999996V72.69999999999999H496.90000000000003V92.8Q496.90000000000003 96.4 498.1 98.05000000000001Q499.3 99.7 502.50000000000006 99.7H508.1V111.4Q505.70000000000005 112.2 501.90000000000003 112.7Q498.1 113.2 495.3 113.2Q486.50000000000006 113.2 481.75000000000006 110.0Q477.00000000000006 106.8 477.00000000000006 99.1V72.69999999999999H469.6V59.199999999999996H477.8L482.1 43.2H496.90000000000003V59.199999999999996ZM551.7 58.0Q560.9 58.0 565.5 63.099999999999994Q570.1 68.19999999999999 570.1 77.8V112.0H550.2V80.2Q550.2 76.8 548.45 74.75Q546.7 72.69999999999999 543.5 72.69999999999999Q539.8 72.69999999999999 537.5 75.1Q535.2 77.5 535.2 81.0V112.0H515.3V39.5H535.2V64.69999999999999Q538.4 61.5 542.7 59.75Q547.0 58.0 551.7 58.0ZM618.3 112.0 617.0 104.0Q613.9 108.3 608.8499999999999 110.75Q603.8 113.2 598.2 113.2Q589.0 113.2 584.4 108.1Q579.8 103.0 579.8 93.4V59.199999999999996H599.7V91.0Q599.7 94.4 601.45 96.45Q603.2 98.5 606.4 98.5Q610.1 98.5 612.4000000000001 96.1Q614.7 93.7 614.7 90.2V59.199999999999996H634.6V112.0ZM682.7 59.099999999999994V75.8H676.3000000000001Q670.1 75.8 667.35 79.0Q664.6 82.2 664.6 88.5V112.0H644.7V59.199999999999996H661.0L662.3000000000001 67.19999999999999Q664.1 62.599999999999994 668.0 60.25Q671.9000000000001 57.9 676.8000000000001 57.9Q679.1 57.9 680.9000000000001 58.45Q682.7 59.0 682.7 59.099999999999994ZM737.5 75.0H719.0Q719.0 72.1 716.4 70.9Q714.6 69.9 711.9 69.9Q704.7 69.9 704.7 73.3Q704.7 75.19999999999999 707.2 76.0Q709.7 76.8 715.4 77.69999999999999Q722.4 78.69999999999999 727.1 80.05Q731.8000000000001 81.4 735.3000000000001 84.85Q738.8000000000001 88.3 738.8000000000001 94.5Q738.8000000000001 104.6 731.25 108.9Q723.7 113.2 711.5 113.2Q704.5 113.2 698.3 111.25Q692.1 109.3 688.2 105.19999999999999Q684.3000000000001 101.1 684.3000000000001 94.8H702.8000000000001V95.2Q702.9 98.6 705.65 99.94999999999999Q708.4 101.3 711.5 101.3Q719.8000000000001 101.3 719.8000000000001 97.4Q719.8000000000001 95.4 717.2 94.5Q714.6 93.6 708.7 92.6Q701.6 91.4 697.05 90.0Q692.5 88.6 689.1 85.25Q685.7 81.9 685.7 75.9Q685.7 66.19999999999999 693.05 62.099999999999994Q700.4 58.0 712.2 58.0Q722.8000000000001 58.0 730.1500000000001 62.15Q737.5 66.3 737.5 75.0ZM784.6 112.0 782.9000000000001 104.5Q777.1 113.2 766.1 113.2Q755.4000000000001 113.2 749.6000000000001 106.2Q743.8000000000001 99.2 743.8000000000001 85.5Q743.8000000000001 71.9 749.6000000000001 64.95Q755.4000000000001 58.0 766.1 58.0Q775.2 58.0 780.9000000000001 64.1V39.5H800.8000000000001V112.0ZM763.7 83.0V88.3Q763.7 98.5 772.3000000000001 98.5Q776.7 98.5 778.9000000000001 95.4Q781.1 92.3 781.1 87.3V84.0Q781.1 79.0 778.9000000000001 75.85Q776.7 72.69999999999999 772.3000000000001 72.69999999999999Q763.7 72.69999999999999 763.7 83.0ZM864.3000000000001 75.19999999999999V95.8Q864.3000000000001 97.5 865.1000000000001 98.6Q865.9000000000001 99.7 867.5000000000001 99.7H871.1000000000001V111.2Q870.8000000000001 111.4 869.5500000000001 111.85Q868.3000000000001 112.3 866.0 112.75Q863.7 113.2 860.7 113.2Q854.9000000000001 113.2 851.1500000000001 111.45Q847.4000000000001 109.7 846.0000000000001 106.6Q842.2 109.6 837.5 111.4Q832.8000000000001 113.2 826.5000000000001 113.2Q807.9000000000001 113.2 807.9000000000001 98.4Q807.9000000000001 90.7 812.0500000000001 86.65Q816.2 82.6 824.0 81.1Q831.8000000000001 79.6 844.4000000000001 79.6V77.0Q844.4000000000001 73.9 842.2500000000001 72.3Q840.1000000000001 70.69999999999999 836.7 70.69999999999999Q833.6000000000001 70.69999999999999 831.3500000000001 71.8Q829.1000000000001 72.9 829.1000000000001 75.3V75.69999999999999H809.5000000000001Q809.4000000000001 75.19999999999999 809.4000000000001 74.3Q809.4000000000001 66.8 816.5500000000001 62.4Q823.7 58.0 837.0000000000001 58.0Q849.1000000000001 58.0 856.7 62.05Q864.3000000000001 66.1 864.3000000000001 75.19999999999999ZM827.8000000000001 95.8Q827.8000000000001 100.8 834.6000000000001 100.8Q838.5000000000001 100.8 841.45 98.69999999999999Q844.4000000000001 96.6 844.4000000000001 93.5V89.0Q835.9000000000001 89.0 831.8500000000001 90.85Q827.8000000000001 92.7 827.8000000000001 95.8ZM885.2 133.0Q878.7 133.0 873.7 131.2V119.3H881.7Q889.2 119.3 890.6 112.0L869.6 59.199999999999996H891.0L901.1 94.3H901.8000000000001L911.1 59.199999999999996H930.7L911.9 110.4Q907.8000000000001 121.5 901.85 127.25Q895.9 133.0 885.2 133.0Z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="btn y" href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<header class="top">
+ <div class="topin">
+  <a class="logo" href="#home" aria-label="Brave Thursday home"><svg viewBox="0 0 960 150" role="img" aria-hidden="true"><use href="#bt-logo"/></svg></a>
+  <nav class="main" aria-label="Main">
+   <a href="#experiences" data-nav="experiences">Experiences</a>
+   <a href="#gifts" class="giftnav" data-nav="gifts">Gifts</a>
+   <a href="#matchmaker" data-nav="matchmaker">Matchmaker</a>
+   <a href="#partners" data-nav="partners">For partners</a>
+  </nav>
+  <div class="tools">
+   <button class="ib" id="areaBtn" aria-label="Choose your area"><svg class="i"><use href="#i-pin"/></svg><span id="areaName" class="hide-m">London</span></button>
+   <a class="ib" href="#account" id="acctBtn" aria-label="Your account"><svg class="i"><use href="#i-user"/></svg><span class="hide-m" id="acctLabel">Log in</span></a>
+   <button class="ib" id="bagBtn" aria-label="Basket"><svg class="i"><use href="#i-bag"/></svg><span class="count" id="bagCount" hidden>0</span></button>
+   <button class="ib menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="#experiences">Experiences</a><a href="#gifts">Gifts &amp; Dares</a><a href="#matchmaker">Brave Matchmaker</a><a href="#redeem">Redeem a gift</a><a href="#partners">For partners</a><a href="#help">Help</a>
+ </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section class="view" data-view="home">
+ <div class="band b-red">
+  <div class="wrap hero">
+   <div>
+    <h1>Try <span class="rot" id="rot">a musical.</span></h1>
+    <p class="lead">Hundreds of first-timer experiences near you. Dance classes, West End shows, archery, pottery and the odd medieval joust. No experience needed, ever.</p>
+    <form class="search" id="heroSearch" role="search">
+     <label for="q" style="position:absolute;left:-9999px">Search experiences</label>
+     <input id="q" autocomplete="off" placeholder="Try: something loud with friends under £30 in Manchester">
+     <button class="btn" type="submit"><svg class="i"><use href="#i-search"/></svg><span class="hide-m">Find it</span></button>
+    </form>
+    <div class="parsed" id="parsed" aria-live="polite"></div>
+    <div class="chips" aria-label="Popular">
+     <a class="chip" href="#experiences" data-q="this thursday">This Thursday</a>
+     <a class="chip" href="#experiences" data-q="under £20">Under £20</a>
+     <a class="chip" href="#experiences" data-q="solo">Going solo</a>
+     <a class="chip" href="#experiences" data-q="scary">Proper scary</a>
+    </div>
+   </div>
+   <div class="tickets" aria-label="Featured dares">
+    <a class="tk tk1" href="#e-joust-taster"><svg class="i"><use href="#i-joust"/></svg><div><p class="disp">Try jousting</p><div class="meta"><span>Sat 10am</span><span>£89</span></div></div></a>
+    <a class="tk tk2" href="#e-salsa-beginners"><svg class="i"><use href="#i-dance"/></svg><div><p class="disp">Try salsa</p><div class="meta"><span>Thu 7pm</span><span>£15</span></div></div></a>
+    <a class="tk tk3" href="#e-musical-first-night"><svg class="i"><use href="#i-theatre"/></svg><div><p class="disp">Try a musical</p><div class="meta"><span>Thu 7:30pm</span><span>£39</span></div></div></a>
+    <svg class="burst" aria-hidden="true"><use href="#spark"/></svg>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap">
+   <div class="head"><h2>What will you try?</h2><p class="mute">Every experience is built for total beginners. Pick a thing you've never done.</p></div>
+   <div class="tiles" id="catTiles"></div>
+  </div>
+ </div>
+
+ <div class="band b-pink">
+  <div class="wrap split">
+   <div>
+    <span class="ai" style="background:var(--ink);color:#fff">Gifts</span>
+    <h2 style="margin-top:12px">Give a dare, not a voucher.</h2>
+    <p class="lead">Our gift Dares arrive as a card telling your friend exactly what they're about to be brave enough to try. Or let them choose. Valid for 24 months, with free date swaps.</p>
+    <div class="chips" style="margin-bottom:22px"><span class="tag" style="background:#fff">From £35</span><span class="tag" style="background:#fff">Email or gift box</span><span class="tag" style="background:#fff">Schedule for a Thursday</span></div>
+    <a class="btn" href="#gifts">Shop gift Dares <svg class="i"><use href="#i-arrow"/></svg></a>
+    <a class="btn w" href="#gifts" data-jump="finder" style="margin-left:6px">Find the perfect gift</a>
+   </div>
+   <div class="dare" aria-label="Example gift Dare card">
+    <p class="small" style="font-weight:700;margin:0 0 6px">A Brave Thursday Dare for Sam</p>
+    <p class="disp">We dare you to try jousting.</p>
+    <p class="small">Armour, a real horse and a very patient knight. Pick any Saturday in the next 24 months.</p>
+    <div class="row"><span class="nerve" aria-label="Nerve level 5 of 5" id="dareNerve"></span><span class="small" style="font-weight:700">From: Alex ✷</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap">
+   <div class="head"><div><h2>This Thursday near you</h2><p class="mute" style="margin:0">Showing <b id="homeArea">London</b>. <button class="chip" id="homeAreaBtn" style="min-height:32px;padding:0 12px;margin-left:4px">Change area</button></p></div><a class="btn o" href="#experiences">See everything</a></div>
+   <div class="cards" id="homeCards"></div>
+   <p class="tiny mute" style="margin-top:14px">Sample listings for the website preview.</p>
+  </div>
+ </div>
+
+ <div class="band b-ink">
+  <div class="wrap mm">
+   <div>
+    <span class="ai"><svg><use href="#spark"/></svg>Brave AI</span>
+    <h2 style="margin-top:12px">Not sure? Let the Matchmaker pick.</h2>
+    <p class="lead">Four taps and you get three picks matched to your nerve, your budget and who you're bringing.</p>
+    <a class="btn y" href="#matchmaker">Open the full Matchmaker</a>
+   </div>
+   <div id="mmHome"></div>
+  </div>
+ </div>
+
+ <div class="band b-yel">
+  <div class="wrap">
+   <h2>Why Brave Thursday is different</h2>
+   <p class="lead" style="margin-bottom:30px">Thursday: the weekend's in sight, Monday's a distant memory, and you've got just enough nerve left to try something new.</p>
+   <div class="diff">
+    <div><svg class="i"><use href="#spark"/></svg><h3>A Nerve rating on everything</h3><p>One to five sparks, so you know if it's "gentle pottery" or "full armour on a horse". Filter by how brave you feel.</p></div>
+    <div><svg class="i"><use href="#i-people"/></svg><h3>Beginners only. Solo welcome.</h3><p>Every experience is built for first-timers. Lots are marked solo-friendly, so you can turn up alone and leave with mates.</p></div>
+    <div><svg class="i"><use href="#i-stamp"/></svg><h3>Your Brave Passport</h3><p>Get a stamp for every new kind of thing you try. Fill it up, unlock perks, and show off a little.</p></div>
+    <div><svg class="i"><use href="#i-cal"/></svg><h3>A new dare every Thursday</h3><p>The Thursday Drop lands at 9am with a fresh dare picked for your area. One email a week, no spam.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band b-ink">
+  <div class="wrap">
+   <h2>How it works</h2>
+   <div class="steps" style="margin-top:24px">
+    <div><svg class="i"><use href="#i-search"/></svg><h3>Pick a first</h3><p>Browse by what you fancy, where you are and how brave you feel.</p></div>
+    <div><svg class="i"><use href="#i-cal"/></svg><h3>Book in a minute</h3><p>Choose a date, pay securely, and your tickets live in your account and the app.</p></div>
+    <div><svg class="i"><use href="#spark"/></svg><h3>Be brave</h3><p>Turn up, try it, get your Passport stamp. Then do it again next Thursday.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap split">
+   <div>
+    <h2>The Thursday Drop</h2>
+    <p class="lead">One email every Thursday at 9am: a dare picked for your area, new experiences, and first dibs on limited spots.</p>
+    <form class="search" id="dropForm" style="box-shadow:6px 6px 0 var(--red);margin-top:10px">
+     <label for="dropEmail" style="position:absolute;left:-9999px">Email address</label>
+     <input id="dropEmail" type="email" required placeholder="Your email">
+     <button class="btn r" type="submit">Dare me</button>
+    </form>
+    <p class="tiny mute" style="margin-top:10px">Unsubscribe any time. See our <a href="#privacy">privacy policy</a>.</p>
+   </div>
+   <div class="panel" style="background:var(--tint);border:0">
+    <h3>Bravery in your pocket</h3>
+    <p>The Brave Thursday app is coming to iPhone and Android: tickets, your Passport and Thursday dares, all in one place.</p>
+    <div class="row" style="justify-content:flex-start"><span class="btn sm">App Store: coming soon</span><span class="btn sm o">Google Play: coming soon</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band b-red">
+  <div class="wrap split">
+   <div><h2>Run something brilliant?</h2><p class="lead">Dance teachers, theatres, climbing walls, knights in shining armour: list your experience with us and meet a stream of brave first-timers.</p></div>
+   <div class="row" style="justify-content:flex-start"><a class="btn" href="#partners">Become a partner</a><a class="btn w" href="#partner-login">Partner login</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ EXPERIENCES ============ -->
+<section class="view" data-view="experiences">
+ <div class="band b-tint" style="padding-bottom:28px">
+  <div class="wrap">
+   <h1 style="font-size:clamp(36px,5vw,56px)">Find your next first</h1>
+   <form class="search" id="browseSearch" role="search" style="margin-top:12px;max-width:none">
+    <label for="bq" style="position:absolute;left:-9999px">Search</label>
+    <input id="bq" autocomplete="off" placeholder="Describe it: chilled, arty, Thursday, under £30, Bristol…">
+    <button class="btn" type="submit"><svg class="i"><use href="#i-search"/></svg><span class="hide-m">Search</span></button>
+   </form>
+   <div class="parsed" id="bparsed" aria-live="polite"></div>
+   <div style="margin-top:22px;display:grid;gap:14px">
+    <div><label>What</label><div class="chips" id="fCats"></div></div>
+    <div><label>How brave are you feeling?</label><div class="chips" id="fNerve"></div></div>
+    <div class="row" style="justify-content:flex-start;gap:14px">
+     <div style="width:200px"><label for="fCity">Where</label><select id="fCity"></select></div>
+     <div style="width:200px"><label for="fMax">Budget</label><select id="fMax"><option value="999">Any price</option><option value="20">Under £20</option><option value="30">Under £30</option><option value="50">Under £50</option><option value="100">Under £100</option></select></div>
+     <div style="width:200px"><label for="fSort">Sort</label><select id="fSort"><option value="thu">Thursdays first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="nerve">Bravest first</option></select></div>
+     <div style="align-self:end"><button class="chip" id="fSolo" aria-pressed="false" style="min-height:48px"><svg class="i"><use href="#i-people"/></svg>Solo-friendly</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="band" style="padding-top:28px">
+  <div class="wrap"><p id="resCount" class="mute" style="font-weight:700"></p><div class="cards" id="browseCards"></div><p class="tiny mute" style="margin-top:14px">Sample listings for the website preview.</p></div>
+ </div>
+</section>
+
+<!-- ============ DETAIL ============ -->
+<section class="view" data-view="detail"><div class="band"><div class="wrap" id="detailBody"></div></div></section>
+
+<!-- ============ MATCHMAKER ============ -->
+<section class="view" data-view="matchmaker">
+ <div class="band b-ink"><div class="wrap mm">
+  <div><span class="ai"><svg><use href="#spark"/></svg>Brave AI</span><h1 style="font-size:clamp(36px,5vw,56px);margin-top:12px">Brave Matchmaker</h1><p class="lead">Tell us four things. We'll find three experiences you'd never have picked yourself, and that you'll love.</p><p class="tiny" style="opacity:.75">Preview: matches with simple rules here. Connects to an AI model when the site goes live.</p></div>
+  <div id="mmFull"></div>
+ </div></div>
+</section>
+
+<!-- ============ GIFTS ============ -->
+<section class="view" data-view="gifts">
+ <div class="band b-pink">
+  <div class="wrap split">
+   <div><h1 style="font-size:clamp(38px,5.5vw,64px)">Gifts that aren't boring.</h1><p class="lead">Send a Dare: a beautifully cheeky card that tells your friend what they're about to try. Or give them a gift card and let them choose. Every gift is valid for 24 months, with free date swaps.</p>
+   <div class="row" style="justify-content:flex-start"><a class="btn" href="#gifts" data-jump="packages">See gift Dares</a><a class="btn w" href="#gifts" data-jump="finder">Use the Gift Finder</a></div></div>
+   <div class="dare" style="justify-self:center"><p class="small" style="font-weight:700;margin:0 0 6px">Mystery Thursday</p><p class="disp">Something brave is coming for you.</p><p class="small">Revealed Thursday at 9am. Tell us how brave you feel, and we'll do the rest.</p></div>
+  </div>
+ </div>
+ <div class="band" id="packages">
+  <div class="wrap"><div class="head"><h2>Gift Dares</h2><p class="mute">Delivered by email instantly or on a date you choose, or in a gift box by post.</p></div><div class="gifts" id="giftCards"></div></div>
+ </div>
+ <div class="band b-tint">
+  <div class="wrap split" style="align-items:start">
+   <div><h2>Gift card, any amount</h2><p>Let them pick anything on Brave Thursday. Choose an amount from £20 to £500.</p>
+    <div class="chips" id="gcAmts" style="margin-bottom:14px"></div>
+    <div class="grid2"><div class="field"><label for="gcCustom">Or enter an amount (£)</label><input id="gcCustom" type="number" min="20" max="500" inputmode="numeric" placeholder="e.g. 65"></div>
+    <div class="field"><label for="gcDel">Delivery</label><select id="gcDel"><option value="email">Email now</option><option value="date">Email on a date I choose</option><option value="box">Gift box by post (+£4.95)</option></select></div></div>
+    <div class="grid2"><div class="field"><label for="gcTo">Their name</label><input id="gcTo" placeholder="Sam"></div><div class="field"><label for="gcFrom">From</label><input id="gcFrom" placeholder="Alex"></div></div>
+    <div class="field"><label for="gcMsg">Message (optional)</label><textarea id="gcMsg" placeholder="Happy birthday. No excuses this time."></textarea></div>
+    <button class="btn r" id="gcAdd">Add gift card to basket</button>
+   </div>
+   <div class="panel" id="finder">
+    <span class="ai"><svg><use href="#spark"/></svg>Brave AI Gift Finder</span>
+    <h3 style="margin-top:12px">Tell us about them</h3>
+    <div class="field"><label for="gfText">What are they like?</label><textarea id="gfText" placeholder="Loves music, a bit shy, lives in Manchester, always says she wants to learn to dance"></textarea></div>
+    <div class="chips" id="gfChips" style="margin-bottom:14px"></div>
+    <div class="grid2"><div class="field"><label for="gfBudget">Budget</label><select id="gfBudget"><option value="40">Up to £40</option><option value="80" selected>Up to £80</option><option value="150">Up to £150</option><option value="999">Splash out</option></select></div>
+    <div class="field"><label for="gfFor">For</label><select id="gfFor"><option value="one">Just them</option><option value="two">Them and a plus-one</option></select></div></div>
+    <button class="btn full" id="gfGo">Find their gift</button>
+    <div id="gfOut" style="margin-top:16px" aria-live="polite"></div>
+    <p class="tiny mute" style="margin-top:10px">Preview: suggestions use simple rules here and connect to an AI model when live.</p>
+   </div>
+  </div>
+ </div>
+ <div class="band"><div class="wrap split"><div><h2>Already got a gift?</h2><p class="lead">Redeem your Dare or gift card code and pick your date.</p></div><div><a class="btn" href="#redeem">Redeem a gift</a></div></div></div>
+</section>
+
+<!-- ============ REDEEM ============ -->
+<section class="view" data-view="redeem"><div class="band"><div class="page">
+ <h1 style="font-size:44px">Redeem your gift</h1><p class="lead">Your code is on your Dare card or gift email. It looks like BRAVE-XXXX-XXXX.</p>
+ <form class="panel" id="redeemForm"><div class="field"><label for="rcode">Gift code</label><input id="rcode" required placeholder="BRAVE-1234-ABCD" autocomplete="off" style="text-transform:uppercase"></div><button class="btn r" type="submit">Check my code</button><div id="rOut" style="margin-top:14px" aria-live="polite"></div></form>
+ <p class="tiny mute" style="margin-top:12px">Preview: try BRAVE-DEMO-2026. When live, codes are checked through Shopify gift cards.</p>
+</div></div></section>
+
+<!-- ============ LOGIN / ACCOUNT ============ -->
+<section class="view" data-view="login"><div class="band"><div class="page" style="max-width:520px">
+ <h1 style="font-size:44px">Log in or sign up</h1>
+ <p class="lead">No password to remember. We'll email you a 6-digit code.</p>
+ <form class="panel" id="loginForm">
+  <div id="lStep1"><div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" required autocomplete="email"></div><button class="btn full" type="submit">Email me a code</button></div>
+  <div id="lStep2" hidden><p>We sent a code to <b id="lSent"></b>.</p><div class="field"><label for="lCode">6-digit code</label><input id="lCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div><button class="btn full" type="button" id="lVerify">Log in</button></div>
+ </form>
+ <p class="tiny mute" style="margin-top:12px">Preview: any 6 digits work. When live, this uses Shopify customer accounts. Running an experience? <a href="#partner-login">Partner login</a>.</p>
+</div></div></section>
+
+<section class="view" data-view="account"><div class="band"><div class="wrap" id="acctBody"></div></div></section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="view" data-view="partners">
+ <div class="band b-red"><div class="wrap split">
+  <div><h1 style="font-size:clamp(38px,5.5vw,64px)">Fill your classes with brave first-timers.</h1><p class="lead">List your experience on Brave Thursday. We bring the beginners, take the payments and handle gift redemptions. You do the bit you're brilliant at.</p>
+   <div class="row" style="justify-content:flex-start"><a class="btn" href="#partners" data-jump="apply">Apply to list</a><a class="btn w" href="#partner-login">Partner login</a></div></div>
+  <div class="dare" style="justify-self:center;transform:rotate(2deg)"><p class="small" style="font-weight:700;margin:0">Your partner dashboard</p><p class="disp" style="font-size:28px">Bookings, payouts, check-ins and an AI listing writer.</p><p class="small" style="margin:0">All in one place, on any device.</p></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="diff">
+   <div><h3>Free to list</h3><p>No sign-up fee. We take a commission only when you get a booking. Your rate is agreed in your partner agreement.</p></div>
+   <div><h3>Gift-card customers</h3><p>Gift Dares send people to you who'd never have found you on their own.</p></div>
+   <div><h3>AI listing writer</h3><p>Tell us what you run in a sentence. We draft a listing, a Nerve rating and a price guide for you to edit.</p></div>
+   <div><h3>Paid regularly</h3><p>Payouts land in your bank on a regular schedule, with a clear statement for every session.</p></div>
+  </div>
+ </div></div>
+ <div class="band b-tint" id="apply"><div class="page">
+  <h2>Apply to become a partner</h2>
+  <form class="panel" id="applyForm">
+   <div class="grid2"><div class="field"><label for="aBiz">Business name</label><input id="aBiz" required></div><div class="field"><label for="aName">Your name</label><input id="aName" required></div></div>
+   <div class="grid2"><div class="field"><label for="aEmail">Email</label><input id="aEmail" type="email" required></div><div class="field"><label for="aCity">Town or city</label><input id="aCity" required></div></div>
+   <div class="field"><label for="aWhat">What do you run?</label><textarea id="aWhat" required placeholder="Beginner salsa classes on Thursday nights, groups of up to 20"></textarea></div>
+   <div class="field"><label><input type="checkbox" required style="width:auto;min-height:0;margin-right:8px">I have public liability insurance and agree to the <a href="#partner-terms">partner terms</a>.</label></div>
+   <button class="btn r" type="submit">Send application</button><div id="aOut" style="margin-top:12px" aria-live="polite"></div>
+  </form>
+ </div></div>
+</section>
+
+<section class="view" data-view="partner-login"><div class="band"><div class="page" style="max-width:520px">
+ <span class="tag">Partners</span><h1 style="font-size:44px;margin-top:10px">Partner login</h1>
+ <p class="lead">Manage your listings, sessions, bookings and payouts.</p>
+ <form class="panel" id="pLogin"><div class="field"><label for="pEmail">Work email</label><input id="pEmail" type="email" required autocomplete="email"></div><div class="field"><label for="pPass">Password</label><input id="pPass" type="password" required autocomplete="current-password"></div><button class="btn full" type="submit">Log in to dashboard</button><p class="small" style="margin:12px 0 0"><a href="#help">Forgotten password?</a> · <a href="#partners">Not a partner yet?</a></p></form>
+ <p class="tiny mute" style="margin-top:12px">Preview: any email and password open a sample dashboard. When live, this lives at partners.bravethursday.com.</p>
+</div></div></section>
+
+<section class="view" data-view="partner-dashboard"><div class="band"><div class="wrap" id="pdBody"></div></div></section>
+
+<!-- ============ ABOUT / HELP / CONTACT ============ -->
+<section class="view" data-view="about">
+ <div class="band b-yel"><div class="page"><h1 style="font-size:clamp(40px,6vw,64px)">We're here to get you out of the rut.</h1><p class="lead">Brave Thursday started with a simple idea: most of us say "I've always wanted to try that" and never do. So we made it easy, local, beginner-friendly and a little bit cheeky.</p></div></div>
+ <div class="band"><div class="page"><h2>Why Thursday?</h2><p>Because Monday's too soon to be brave and the weekend is too precious to waste. Thursday is the sweet spot: enough energy left, the weekend in sight, and nothing to lose by trying something new.</p><h2>What we believe</h2><p>Trying new things is good for you. Being a beginner is nothing to be embarrassed about. And every brilliant hobby started with one slightly nervous first go.</p><a class="btn r" href="#experiences">Find your first</a></div></div>
+</section>
+
+<section class="view" data-view="help"><div class="band"><div class="page">
+ <h1 style="font-size:44px">Help centre</h1><p class="lead">Quick answers below, or tap <b>Ask Brave</b> in the corner to chat.</p>
+ <div id="faq"></div>
+ <div class="panel" style="margin-top:28px"><h3>Still stuck?</h3><p>Email <b>hello@bravethursday.com</b> or use our <a href="#contact">contact form</a>. We reply within one working day.</p></div>
+</div></div></section>
+
+<section class="view" data-view="contact"><div class="band"><div class="page" style="max-width:640px">
+ <h1 style="font-size:44px">Contact us</h1><p>Email <b>hello@bravethursday.com</b>. For bookings, include your order number.</p>
+ <form class="panel" id="contactForm"><div class="grid2"><div class="field"><label for="cName">Name</label><input id="cName" required></div><div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required></div></div><div class="field"><label for="cTopic">Topic</label><select id="cTopic"><option>A booking</option><option>A gift</option><option>Becoming a partner</option><option>Press</option><option>Something else</option></select></div><div class="field"><label for="cMsg">Message</label><textarea id="cMsg" required></textarea></div><button class="btn r" type="submit">Send message</button><div id="cOut" style="margin-top:12px" aria-live="polite"></div></form>
+</div></div></section>
+
+<!-- ============ LEGAL ============ -->
+<section class="view legal" data-view="terms"><div class="band"><div class="page">
+ <div class="note owner-note"><b>Before launch:</b> fill in the highlighted details, then have a solicitor review these documents. They're a strong starting point written for a UK business, not legal advice. Delete this box when done.</div>
+ <h1 style="font-size:44px">Terms and conditions</h1><p class="mute">Last updated: <mark class="fill">1 December 2026</mark></p>
+ <h2>1. About us</h2>
+ <p>bravethursday.com and the Brave Thursday app (together, the "Platform") are operated by <mark class="fill">Brave Thursday Ltd</mark>, a company registered in England and Wales under company number <mark class="fill">00000000</mark>, with its registered office at <mark class="fill">registered office address</mark> ("Brave Thursday", "we", "us"). VAT number: <mark class="fill">GB000000000</mark>. Contact: hello@bravethursday.com.</p>
+ <p>Brave Thursday is a marketplace. Experiences are run by independent businesses and instructors ("Partners"). When you book, we take payment and issue your booking as the Partner's commercial agent; the contract for the experience itself is between you and the Partner. Each listing names its Partner. We remain responsible to you for the booking service we provide, for the accuracy of information we publish, and for handling refunds as set out in these terms.</p>
+ <p>These terms apply to customers who are consumers. Please read them with our <a href="#privacy">Privacy policy</a>, <a href="#cookies">Cookie policy</a> and <a href="#refunds">Refunds and rebooking policy</a>.</p>
+ <h2>2. Your account</h2>
+ <ul><li>You must be 18 or over to create an account and buy. Under-18s can take part in experiences that allow it when booked by a parent or guardian, who accepts these terms on their behalf.</li><li>Keep your login details secure. Tell us straight away if you think someone else has used your account.</li><li>We may suspend accounts that are used fraudulently, abusively or in breach of these terms.</li></ul>
+ <h2>3. Making a booking</h2>
+ <ul><li>Your booking is confirmed when you receive a confirmation email with a booking reference. Until then, we haven't accepted your order.</li><li>Check your booking details carefully, including date, time, location, age limits, fitness or health requirements and anything you need to bring.</li><li>Each listing shows a Nerve rating (1 to 5 sparks). It's a friendly guide to how far out of your comfort zone an experience goes. It is not a safety rating, and it doesn't replace the Partner's own requirements.</li><li>Some Partners need you to complete a participation or health form before you take part. If you don't, the Partner may refuse entry, and Section 5 explains what happens then.</li></ul>
+ <h2>4. Prices and payment</h2>
+ <ul><li>Prices are in pounds sterling and include VAT where applicable and any mandatory fees. Optional extras, such as a gift box by post, are shown separately before you pay.</li><li>Payment is taken at the time of booking through our secure checkout provided by Shopify and its payment partners. We never see or store your full card details.</li><li>If we discover a clear pricing error, we'll contact you before your booking is confirmed or, if it's already confirmed, offer you the choice of paying the correct price or a full refund.</li></ul>
+ <h2>5. Changes, cancellations and refunds</h2>
+ <h3>Your statutory rights</h3>
+ <p>Under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, the usual 14-day right to cancel does <b>not</b> apply to leisure services booked for a specific date or period. Most experiences fall within this exception. Gift cards and gift Dares that are not tied to a date <b>do</b> carry a 14-day right to cancel from purchase, provided they have not been redeemed.</p>
+ <h3>Our Brave Promise (in addition to your rights)</h3>
+ <ul><li><b>Free date swap:</b> change to another available date of the same experience up to <mark class="fill">72 hours</mark> before it starts, at no cost, subject to availability.</li><li><b>Cancelling:</b> cancel more than <mark class="fill">7 days</mark> before the start time for a full refund. Within 7 days, you can swap dates (as above) or receive account credit, but not a cash refund, unless the listing says otherwise.</li><li><b>No-shows:</b> if you don't turn up, or are refused entry for not meeting the stated requirements (for example age, height or weight limits, or being under the influence of alcohol), you aren't entitled to a refund.</li></ul>
+ <h3>If the Partner or we cancel</h3>
+ <p>If an experience is cancelled or materially changed by the Partner or by us, including for weather or safety reasons, you can choose a new date, a different experience of equal value, or a full refund to your original payment method within 14 days.</p>
+ <h2>6. Gift cards and gift Dares</h2>
+ <ul><li>Gift cards and Dares are valid for <mark class="fill">24 months</mark> from purchase. The expiry date is shown on the gift.</li><li>They can be used on any experience on the Platform (or, for a specific Dare, on the experiences included in it). If the experience costs more, you pay the difference. Any unused balance stays on the gift until it expires.</li><li>Gift cards can't be exchanged for cash, except where the law requires it. Treat your code like cash: we can't replace a code that's been used by someone else after you shared it.</li><li>If a Dare's named experience is no longer available, we'll offer a comparable experience or convert it to a gift card of the full value paid.</li><li>Mystery Thursday Dares are revealed by email on a Thursday. If the recipient isn't happy with their reveal, they can swap it once for another experience of equal value.</li></ul>
+ <h2>7. Safety and taking part</h2>
+ <ul><li>Some experiences are physical and carry inherent risks (for example horse riding, jousting, climbing, water sports and trapeze). Partners give safety briefings and you must follow their instructions at all times.</li><li>Tell the Partner before the session about any medical condition, injury, disability or pregnancy that could affect you. Partners may adapt an activity or, where necessary for safety, decline participation.</li><li>Partners must hold appropriate public liability insurance and any licences their activity requires.</li></ul>
+ <h2>8. Our liability to you</h2>
+ <ul><li>Nothing in these terms limits or excludes liability for death or personal injury caused by negligence, for fraud or fraudulent misrepresentation, or for anything else that can't legally be limited, including your rights under the Consumer Rights Act 2015.</li><li>We're responsible for foreseeable loss caused by our breach of these terms or our failure to use reasonable care and skill. We're not responsible for loss that isn't foreseeable, or for business losses.</li><li>Partners are responsible for delivering their experiences. Where a Partner fails to deliver, we'll help you get a remedy, including a refund under Section 5.</li></ul>
+ <h2>9. Reviews and your content</h2>
+ <p>Only customers who have booked an experience can review it. We don't publish fake reviews, and we don't remove genuine negative ones. We may remove content that is unlawful, abusive or irrelevant.</p>
+ <h2>10. Complaints</h2>
+ <p>If something's gone wrong, email hello@bravethursday.com. We'll acknowledge within 2 working days and aim to resolve things within 14 days.</p>
+ <h2>11. Changes to these terms</h2>
+ <p>We may update these terms from time to time. The version in force when you book applies to that booking.</p>
+ <h2>12. Law and courts</h2>
+ <p>These terms are governed by the law of England and Wales. You can bring proceedings in the courts of England and Wales; if you live in Scotland or Northern Ireland, you can also bring proceedings in your local courts.</p>
+</div></div></section>
+
+<section class="view legal" data-view="privacy"><div class="band"><div class="page">
+ <div class="note owner-note"><b>Before launch:</b> fill in the highlighted details, register with the ICO (most UK businesses that process personal data must pay the data protection fee), and check this list against the apps you actually install in Shopify. Delete this box when done.</div>
+ <h1 style="font-size:44px">Privacy policy</h1><p class="mute">Last updated: <mark class="fill">1 December 2026</mark></p>
+ <h2>Who we are</h2><p><mark class="fill">Brave Thursday Ltd</mark> is the controller of your personal data under UK GDPR and the Data Protection Act 2018. ICO registration number: <mark class="fill">ZA000000</mark>. Contact: privacy@bravethursday.com, <mark class="fill">registered office address</mark>.</p>
+ <h2>What we collect</h2><ul><li><b>Account and contact details:</b> name, email, phone number, area.</li><li><b>Booking details:</b> experiences booked, dates, attendees, gift messages and recipients' names and emails.</li><li><b>Participation details you choose to give:</b> for example accessibility needs or health information a Partner needs for safety. We treat health information as special category data and only use it with your explicit consent.</li><li><b>Payment details:</b> handled by Shopify and its payment providers. We receive confirmation of payment, not your full card number.</li><li><b>Usage data:</b> device, pages viewed, and how you use the Platform, collected with cookies where you've agreed (see our <a href="#cookies">Cookie policy</a>).</li><li><b>Matchmaker and Gift Finder answers:</b> the preferences you type in, used to make suggestions.</li></ul>
+ <h2>How and why we use it</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Purpose</th><th>Lawful basis</th></tr></thead><tbody>
+ <tr><td>Taking bookings, payments and sending tickets</td><td>Contract</td></tr>
+ <tr><td>Sharing your booking details with the Partner running your experience</td><td>Contract</td></tr>
+ <tr><td>Customer support and complaints</td><td>Contract; legitimate interests</td></tr>
+ <tr><td>The Thursday Drop and marketing emails</td><td>Consent (you can unsubscribe any time)</td></tr>
+ <tr><td>Personalised recommendations, Matchmaker and Brave Passport</td><td>Legitimate interests (you can opt out in your account)</td></tr>
+ <tr><td>Fraud prevention and security</td><td>Legitimate interests; legal obligation</td></tr>
+ <tr><td>Accounting and tax records</td><td>Legal obligation</td></tr>
+ <tr><td>Health or accessibility information for a booking</td><td>Explicit consent</td></tr></tbody></table></div>
+ <h2>AI features</h2><p>Our Matchmaker, Gift Finder, help assistant and Partner listing writer may use AI services to generate suggestions. We send only the information needed to answer your request, we don't use AI to make decisions with legal or similarly significant effects on you, and our providers are contractually barred from using your data to train their own models. <mark class="fill">Name your AI provider here before launch.</mark></p>
+ <h2>Who we share it with</h2><ul><li>Partners, for the bookings you make with them.</li><li>Service providers acting for us: Shopify (store, checkout and customer accounts), payment providers, email providers, customer support tools, analytics and AI providers. <mark class="fill">List your actual providers.</mark></li><li>Professional advisers, and authorities where the law requires it.</li></ul><p>We never sell your personal data.</p>
+ <h2>International transfers</h2><p>Some providers, including Shopify, process data outside the UK. Where they do, we rely on UK adequacy regulations or appropriate safeguards such as the International Data Transfer Agreement or the UK Addendum to the EU standard contractual clauses.</p>
+ <h2>How long we keep it</h2><p>Booking and transaction records: 6 years after the end of the tax year (for legal and tax reasons). Account data: until you close your account, plus up to 12 months. Marketing preferences: until you unsubscribe. Health information: deleted within 30 days after the experience.</p>
+ <h2>Your rights</h2><p>You can ask to access, correct, delete, restrict or port your data, object to processing based on legitimate interests or to direct marketing, and withdraw consent at any time. Email privacy@bravethursday.com; we'll respond within one month. If you're unhappy, you can complain to the Information Commissioner's Office at ico.org.uk or on 0303 123 1113.</p>
+ <h2>Children</h2><p>Accounts are for over-18s. Where a parent or guardian books for a child, they provide the child's details and we use them only to deliver the booking.</p>
+</div></div></section>
+
+<section class="view legal" data-view="cookies"><div class="band"><div class="page">
+ <h1 style="font-size:44px">Cookie policy</h1><p class="mute">Last updated: <mark class="fill">1 December 2026</mark></p>
+ <p>Cookies are small files stored on your device. We use strictly necessary cookies to run the site, and, only if you agree, analytics and marketing cookies. You can change your choice at any time.</p>
+ <p><button class="btn sm" id="cookieManage">Change cookie settings</button></p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>What it does</th><th>Needs consent?</th></tr></thead><tbody>
+ <tr><td>Strictly necessary</td><td>Basket, checkout, login and security (including Shopify's cart and session cookies)</td><td>No</td></tr>
+ <tr><td>Preferences</td><td>Remembers your area and saved experiences</td><td>No, when you've asked for the feature</td></tr>
+ <tr><td>Analytics</td><td>Helps us understand which pages work, for example Shopify analytics <mark class="fill">or Google Analytics</mark></td><td>Yes</td></tr>
+ <tr><td>Marketing</td><td>Measures ads on social media, for example the Meta pixel <mark class="fill">if used</mark></td><td>Yes</td></tr></tbody></table></div>
+</div></div></section>
+
+<section class="view legal" data-view="refunds"><div class="band"><div class="page">
+ <h1 style="font-size:44px">Refunds and rebooking</h1><p class="lead">The short version of our Brave Promise. Full details are in our <a href="#terms">Terms</a>.</p>
+ <div class="facts"><div><b>Free date swap</b>Up to 72 hours before</div><div><b>Full refund</b>Cancel 7+ days before</div><div><b>Account credit</b>Cancel within 7 days</div><div><b>Gifts</b>Valid 24 months</div></div>
+ <h2>If we or the Partner cancel</h2><p>You choose: a new date, a different experience of the same value, or a full refund within 14 days.</p>
+ <h2>Gift cards and Dares</h2><p>You can cancel an unredeemed gift within 14 days of purchase for a full refund. After that, gifts aren't refundable for cash, but they're valid for 24 months and you can swap a Dare for a gift card of the same value.</p>
+ <h2>How to ask</h2><p>Go to <a href="#account">Your account</a>, then Bookings, or email hello@bravethursday.com with your booking reference.</p>
+</div></div></section>
+
+<section class="view legal" data-view="partner-terms"><div class="band"><div class="page">
+ <div class="note owner-note"><b>Before launch:</b> set your commission rate and payout schedule, and have a solicitor turn this summary into a full partner agreement. Delete this box when done.</div>
+ <h1 style="font-size:44px">Partner terms (summary)</h1>
+ <h2>Listing</h2><ul><li>Your listings must be accurate, beginner-friendly and include everything a first-timer needs to know: what's included, requirements, accessibility and what to bring.</li><li>You set your own dates and capacity. We suggest a Nerve rating; you can ask us to change it.</li></ul>
+ <h2>Money</h2><ul><li>We take payment from customers as your commercial agent. Our commission is <mark class="fill">X%</mark> of the ticket price (including VAT, where applicable).</li><li>Payouts are made <mark class="fill">every two weeks</mark> for sessions that have taken place, less commission and any refunds.</li><li>Gift redemptions are paid at the experience's listed price.</li></ul>
+ <h2>Running sessions</h2><ul><li>Check customers in using their booking code in the partner dashboard.</li><li>Hold public liability insurance of at least <mark class="fill">£5 million</mark>, plus any licences, risk assessments, qualifications and safeguarding checks your activity needs.</li><li>If you cancel, tell us as early as possible. Customers get a full refund or a new date, and repeated cancellations may lead to removal.</li></ul>
+ <h2>Data</h2><p>You receive customers' details only to deliver their booking. You must keep them secure, use them only for that booking, and not add them to your own marketing lists unless the customer opts in directly with you.</p>
+</div></div></section>
+
+<section class="view legal" data-view="accessibility"><div class="band"><div class="page">
+ <h1 style="font-size:44px">Accessibility</h1>
+ <p>We want everyone to be able to try something new. This site is designed to meet WCAG 2.2 AA: it works with screen readers and keyboard navigation, supports reduced motion and dark mode, and uses high-contrast colours.</p>
+ <p>Every listing has an accessibility section written by the Partner. If you need adjustments, tell us when you book or email hello@bravethursday.com, and we'll check with the Partner before you pay. Many experiences offer free companion or carer tickets; check the listing or ask us.</p>
+ <p>Found something on the site that doesn't work for you? Tell us and we'll fix it.</p>
+</div></div></section>
+
+<!-- ============ BRAND + LAUNCH KIT ============ -->
+<section class="view" data-view="brand"><div class="band"><div class="wrap">
+ <h1 style="font-size:44px">Brand kit</h1><p class="lead">Logos, colours and type for Brave Thursday. Tap a logo to open the full-size file.</p>
+ <div class="brandg" id="brandLogos"></div>
+ <h2 style="margin-top:40px">Colours</h2>
+ <div class="sw"><div style="background:#FF4A1C;color:#17120F">Brave Red<br>#FF4A1C</div><div style="background:#FFD23F;color:#17120F">Thursday Yellow<br>#FFD23F</div><div style="background:#17120F;color:#fff">Ink<br>#17120F</div><div style="background:#FFB3D1;color:#17120F">Gift Pink<br>#FFB3D1</div><div style="background:#fff;color:#17120F">White<br>#FFFFFF</div></div>
+ <h2 style="margin-top:40px">Type</h2>
+ <div class="grid2"><div class="panel"><p class="disp" style="font-size:40px;margin:0">Archivo Black</p><p class="mute">Headlines and logo. Always sentence case.</p></div><div class="panel"><p style="font-size:24px;font-weight:700;margin:0">DM Sans</p><p class="mute">Body text, buttons and labels. Regular 400 and Bold 700.</p></div></div>
+ <h2 style="margin-top:40px">Voice</h2>
+ <p>Like a mate daring you to go: warm, cheeky, never sneery. Say "Try" a lot. Short sentences. Celebrate being a beginner. Avoid "bucket list", "once in a lifetime" and "adrenaline junkie".</p>
+ <p><a class="btn" href="#launch">Open the launch kit</a></p>
+</div></div></section>
+
+<section class="view legal" data-view="launch"><div class="band"><div class="page">
+ <div class="note">This page is for you, the owner. Remove it before the site goes public.</div>
+ <h1 style="font-size:44px">Launch kit: getting live on Shopify</h1>
+ <h2>1. Set up the business basics</h2><ul><li>Register Brave Thursday Ltd at Companies House, open a business bank account, and pay the ICO data protection fee.</li><li>File the BRAVE THURSDAY trade mark (classes 41, 35, 39 and 9).</li><li>Set up hello@ and privacy@bravethursday.com email addresses.</li></ul>
+ <h2>2. Create your Shopify store</h2><ul><li>Start a Shopify plan, then go to Settings → Domains and connect bravethursday.com.</li><li>Settings → Customer accounts: turn on <b>customer accounts</b> (the passwordless 6-digit code login, which matches this site's login page).</li><li>Settings → Payments: turn on Shopify Payments, Apple Pay and Google Pay.</li><li>Settings → Policies: paste in the Terms, Privacy and Refund text from this site.</li></ul>
+ <h2>3. Map the site to Shopify</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>On this site</th><th>In Shopify</th></tr></thead><tbody>
+ <tr><td>Each experience</td><td>A product. Dates and times are variants, or are handled by a booking app.</td></tr>
+ <tr><td>Categories (Try a musical…)</td><td>Collections</td></tr>
+ <tr><td>Nerve rating, city, solo-friendly, partner</td><td>Product metafields: custom.nerve, custom.city, custom.solo, custom.partner</td></tr>
+ <tr><td>Gift Dares</td><td>Products. Gift cards are Shopify's built-in gift card products.</td></tr>
+ <tr><td>Redeem a gift</td><td>Gift card codes applied at checkout</td></tr>
+ <tr><td>Log in / account</td><td>Shopify customer accounts</td></tr>
+ <tr><td>Partner login and dashboard</td><td>A multi-vendor marketplace app, or a custom partner portal at partners.bravethursday.com</td></tr></tbody></table></div>
+ <h2>4. Choose your apps</h2><ul><li><b>Booking and calendar app:</b> for date and time slots, capacity limits and reminders.</li><li><b>Marketplace / multi-vendor app:</b> for partner logins, commission and payouts.</li><li><b>Email:</b> Shopify Email or Klaviyo for the Thursday Drop.</li><li><b>Reviews:</b> verified-buyer reviews only.</li><li><b>Cookie consent:</b> Shopify's customer privacy banner.</li></ul>
+ <h2>5. Bring the design across</h2><ul><li>Option A (easiest): start from a free Shopify theme, then set fonts to Archivo Black and DM Sans, set the colours from the Brand kit, upload the logos, and rebuild these sections with the theme editor.</li><li>Option B (pixel-perfect): give this site's files to a Shopify developer, or ask an AI coding tool, to turn each section into a Shopify theme section (Liquid), using the product data from step 3.</li></ul>
+ <h2>6. Switch on the AI features</h2><ul><li>Matchmaker, Gift Finder and natural-language search: connect an AI model through a small custom app or a Shopify app. It reads your products and metafields and returns picks.</li><li>Help bot: a support app that answers from your Terms and FAQ.</li><li>Partner listing writer: built into your partner portal.</li></ul>
+ <h2>7. Before you press go</h2><ul><li>Fill in every highlighted detail in the legal pages and have a solicitor review them.</li><li>Run a test booking, a gift purchase and a gift redemption.</li><li>Claim @bravethursday on Instagram, TikTok and Facebook, and connect Shopify's Facebook &amp; Instagram app.</li></ul>
+</div></div></section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="logo" href="#home" aria-label="Brave Thursday home"><svg viewBox="0 0 960 150" role="img" aria-hidden="true"><use href="#bt-logo"/></svg></a><p style="margin-top:14px;font-weight:700;color:var(--yel)">Try something new.</p><p class="small" style="opacity:.85;max-width:34ch">Beginner-friendly experiences across the UK. A new dare every Thursday.</p>
+    <p class="small"><a href="https://www.instagram.com/bravethursday">Instagram</a> · <a href="https://www.tiktok.com/@bravethursday">TikTok</a> · <a href="https://www.facebook.com/bravethursday">Facebook</a> · <a href="https://www.youtube.com/@bravethursday">YouTube</a></p></div>
+   <div><h4>Explore</h4><ul id="footCats"></ul></div>
+   <div><h4>Gifts</h4><ul><li><a href="#gifts">Gift Dares</a></li><li><a href="#gifts" data-jump="finder">Gift Finder</a></li><li><a href="#gifts">Gift cards</a></li><li><a href="#redeem">Redeem a gift</a></li><li><a href="#contact">Team &amp; group gifts</a></li></ul></div>
+   <div><h4>Brave Thursday</h4><ul><li><a href="#about">About us</a></li><li><a href="#matchmaker">Matchmaker</a></li><li><a href="#partners">Become a partner</a></li><li><a href="#partner-login">Partner login</a></li><li><a href="#help">Help centre</a></li><li><a href="#contact">Contact</a></li></ul></div>
+   <div><h4>Legal</h4><ul><li><a href="#terms">Terms and conditions</a></li><li><a href="#privacy">Privacy policy</a></li><li><a href="#cookies">Cookie policy</a></li><li><a href="#refunds">Refunds and rebooking</a></li><li><a href="#partner-terms">Partner terms</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#brand">Brand kit</a></li></ul></div>
+  </div>
+  <div class="legalline"><span>© 2026 <mark class="fill" style="font-size:13px">Brave Thursday Ltd</mark>. Registered in England and Wales, no. <mark class="fill" style="font-size:13px">00000000</mark>. Registered office: <mark class="fill" style="font-size:13px">address</mark>.</span><span>Secure checkout by Shopify</span></div>
+ </div>
+</footer>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bag" aria-label="Basket"><div class="dh"><h3>Your basket</h3><button class="ib" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="db" id="bagBody"></div><div class="df" id="bagFoot"></div></aside>
+<div class="modal" id="areaModal" role="dialog" aria-modal="true" aria-labelledby="areaT"><div class="row"><h3 id="areaT" style="margin:0">Where are you?</h3><button class="ib" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><p class="mute">We'll show experiences near you.</p><div class="chips" id="areaChips"></div></div>
+<div class="modal" id="infoModal" role="dialog" aria-modal="true"><div class="row"><h3 id="infoT" style="margin:0"></h3><button class="ib" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="infoB" style="margin-top:10px"></div></div>
+<div class="cookie" id="cookie" role="region" aria-label="Cookie choices"><b>Cookies, briefly.</b><p class="small" style="margin:6px 0 0">We use essential cookies to run the site. With your OK, we'll also use analytics and marketing cookies to improve it. <a href="#cookies">Cookie policy</a></p><div class="row"><button class="btn sm" data-ck="all">Accept all</button><button class="btn sm o" data-ck="essential">Essential only</button></div></div>
+<button class="btn y botbtn" id="botBtn" aria-expanded="false"><svg class="i"><use href="#i-chat"/></svg>Ask Brave</button>
+<div class="bot" id="bot" role="dialog" aria-label="Ask Brave help assistant"><div class="dh" style="background:var(--yel);color:var(--ink)"><b>Ask Brave</b><button class="ib" id="botClose" aria-label="Close" style="color:var(--ink)"><svg class="i"><use href="#i-x"/></svg></button></div><div class="msgs" id="msgs" aria-live="polite"></div><form class="botf" id="botForm"><label for="botIn" style="position:absolute;left:-9999px">Your question</label><input id="botIn" placeholder="Ask about refunds, gifts, dates…" autocomplete="off"><button class="btn sm" type="submit">Send</button></form></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- Shopify hook-up (fill in when live) ----------
+   SHOP.domain: your store, e.g. 'bravethursday.myshopify.com'
+   Each experience gets a Shopify variant id; checkout then goes to https://{domain}/cart/{variantId}:{qty},... */
+const SHOP={domain:'',variants:{}};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('bt_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bt_'+k,JSON.stringify(v))}catch(e){}}};
+const ico=(id,cls='i')=>`<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+const gbp=n=>'£'+(Number.isInteger(n)?n:n.toFixed(2));
+
+const CATS=[
+ {id:'theatre',label:'Try a musical',c:'red',k:'musical theatre show west end stage singing'},
+ {id:'sport',label:'Try a sport',c:'yel',k:'sport fencing archery climbing bouldering skating active fit sporty'},
+ {id:'dance',label:'Try dancing',c:'pink',k:'dance dancing salsa swing lindy ceilidh bollywood'},
+ {id:'joust',label:'Try jousting',c:'ink',k:'joust jousting knight horse medieval armour'},
+ {id:'make',label:'Try making',c:'wht',k:'make pottery candle drawing art arty craft creative'},
+ {id:'food',label:'Try cooking',c:'yel',k:'cook cooking food foodie pasta bao chef eat'},
+ {id:'outdoors',label:'Try the outdoors',c:'pink',k:'outdoor outdoors outdoorsy swim kayak paddleboard water nature'},
+ {id:'comedy',label:'Try comedy',c:'red',k:'comedy improv stand-up standup funny laugh'},
+ {id:'music',label:'Try making music',c:'wht',k:'music dj drum drumming samba loud musical instrument'},
+ {id:'wellness',label:'Try slowing down',c:'yel',k:'wellness relax chilled calm sound bath yoga stress'},
+ {id:'thrill',label:'Try a thrill',c:'red',k:'thrill scary adrenaline trapeze axe skydive skydiving'},
+];
+const CITIES=['London','Manchester','Birmingham','Bristol','Edinburgh','Leeds','Glasgow','Liverpool','Cardiff','Brighton'];
+const X=[
+ ['musical-first-night','First night at a West End musical','theatre','London','West End',39,'2h 45m','Thu 7:30pm',1,1,'A best-available seat at a big West End show, plus a pre-show meet-up with other first-timers and a host who explains the theatre etiquette nobody tells you.'],
+ ['joust-taster','Jousting taster day','joust','London','Kent borders (shuttle from Bromley)',89,'4h','Sat 10am',5,1,'Learn to ride in armour, aim a lance at the quintain and charge down the list. Real horses, real armour, very patient knights.'],
+ ['salsa-beginners','Salsa for total beginners','dance','London','Shoreditch',15,'1h 30m','Thu 7pm',2,1,'Two left feet welcome. Learn the basic step, a couple of turns and how to not panic when the music speeds up. Partners rotate, so come solo.'],
+ ['pottery-wheel','Throw your first pot','make','London','Peckham',55,'2h 30m','Thu 6:30pm',1,1,'Get muddy on the wheel and make two pieces. They get glazed and fired, and you collect them three weeks later.'],
+ ['improv-taster','Improv comedy taster','comedy','London','Camden',20,'2h','Thu 7pm',3,1,'Games, scenes and a lot of laughing at yourself. No performing to an audience, just a room of other nervous beginners.'],
+ ['flying-trapeze','Flying trapeze','thrill','London','Stratford',42,'2h','Sun 11am',5,1,'Climb the ladder, grab the bar and swing. Most people do a catch by the end of the session. Harness and safety net throughout.'],
+ ['sound-bath','Sound bath and stretch','wellness','London','Hackney',18,'1h 15m','Thu 8pm',1,1,'Gentle stretching, then lie back while gongs and bowls do the rest. The bravest thing here is switching your phone off.'],
+ ['dj-basics','Learn to DJ in an evening','music','London','Brixton',35,'2h 30m','Thu 7pm',2,1,'Beatmatching, cueing and your first mix on proper decks. Leave with a 10-minute set recorded on your phone.'],
+ ['fencing-taster','Fencing taster','sport','London','Islington',25,'1h 30m','Thu 6:30pm',3,1,'En garde! Footwork, the basic attacks and your first friendly bout, all in full protective kit.'],
+ ['pasta-night','Fresh pasta from scratch','food','London','Clerkenwell',48,'2h 30m','Thu 7pm',1,0,'Flour, eggs and a rolling pin. Make tagliatelle and ravioli, then sit down and eat it with a glass of something.'],
+ ['wild-swim','Guided wild swim','outdoors','London','North London lido',25,'1h 30m','Sat 8am',4,1,'Cold-water know-how with a qualified guide, then a steady first dip. Hot drinks and big towels after.'],
+ ['archery','Archery for first-timers','sport','London','Richmond',30,'1h 30m','Sun 2pm',2,1,'Stance, draw, release. Coaches get you hitting the target within the hour, and there\'s a mini competition at the end.'],
+ ['lindy-hop','Lindy hop night','dance','Manchester','Northern Quarter',12,'1h 30m','Thu 7:30pm',2,1,'The happiest dance there is. Learn the swing-out, then stay for the social with live music.'],
+ ['bouldering','Bouldering for first-timers','sport','Manchester','Ancoats',22,'1h 30m','Thu 6pm',3,1,'No ropes, no harness, just short climbs over thick mats. Coaching, shoe hire and a coffee included.'],
+ ['candle-making','Candle making','make','Manchester','Didsbury',38,'2h','Thu 7pm',1,0,'Blend your own scent and pour two candles in proper glass jars. Very calming, very giftable.'],
+ ['standup-workshop','Stand-up comedy workshop','comedy','Manchester','City centre',30,'2h 30m','Thu 6:30pm',4,1,'Write a two-minute set and, if you dare, perform it to the group. A working comic runs the session.'],
+ ['jukebox-musical','A jukebox musical night out','theatre','Manchester','Salford Quays',29,'2h 30m','Thu 7:30pm',1,1,'Big songs you already know, and a first-timers\' meet-up before the curtain goes up.'],
+ ['paddleboard','Paddleboarding on the harbour','outdoors','Bristol','Harbourside',35,'2h','Sat 9am',3,1,'From kneeling to standing in one session. Wetsuit, board and instructor included. Falling in is part of it.'],
+ ['samba-drumming','Samba drumming','music','Bristol','Stokes Croft',15,'1h 30m','Thu 7pm',2,1,'Grab a drum and join a band in under an hour. Loud, joyful, and the best stress relief going.'],
+ ['axe-throwing','Axe throwing','thrill','Bristol','Temple Quarter',25,'1h','Thu 8pm',3,0,'Coached throwing lanes and a league to finish. Surprisingly good fun, and surprisingly safe.'],
+ ['life-drawing','Life drawing for beginners','make','Bristol','Clifton',16,'2h','Thu 7pm',2,1,'Relaxed, friendly and properly taught. Materials provided. No one looks at your drawing unless you want them to.'],
+ ['ceilidh','Ceilidh for beginners','dance','Edinburgh','Old Town',10,'2h','Thu 7:30pm',2,1,'A caller teaches every dance as you go, so you\'ll be spinning strangers round within minutes.'],
+ ['knight-school','Knight school','joust','Edinburgh','East Lothian (transport from Waverley)',95,'5h','Sat 10am',5,1,'Sword drills, horse handling and a jousting run at the end. Lunch in the great hall included.'],
+ ['sea-kayak','Sea kayaking taster','outdoors','Edinburgh','Portobello',45,'2h 30m','Sun 10am',4,1,'Paddle along the coast with a qualified guide. All kit provided, and seals spotted more often than not.'],
+ ['highland-games','Highland games taster','sport','Edinburgh','Leith',28,'2h','Sat 1pm',3,1,'Tossing the caber (a small one), hammer throw and a tug of war. Kilts optional.'],
+ ['bollywood','Bollywood dance class','dance','Birmingham','Digbeth',12,'1h 15m','Thu 7pm',2,1,'High-energy moves to big tunes. Learn a full routine by the end of the class.'],
+ ['bao-making','Bao bun making','food','Birmingham','Jewellery Quarter',45,'2h 30m','Thu 6:30pm',1,0,'Fold, pleat and steam your own bao, with three fillings to try. You eat everything you make.'],
+ ['roller-skating','Roller skating for beginners','sport','Birmingham','Digbeth',14,'1h 30m','Thu 8pm',3,1,'From wobbly to rolling. Skates and pads included, and the disco lights go on for the last half hour.'],
+ ['indoor-skydive','Indoor skydiving','thrill','Birmingham','Indoor wind tunnel',59,'2h','Sat 11am',4,1,'Two flights in a vertical wind tunnel with an instructor right beside you. Ages 4 and up.'],
+].map(a=>({id:a[0],t:a[1],cat:a[2],city:a[3],area:a[4],price:a[5],dur:a[6],when:a[7],n:a[8],solo:!!a[9],blurb:a[10]}));
+const byId=id=>X.find(e=>e.id===id);
+const catOf=id=>CATS.find(c=>c.id===id)||{c:'yel',label:''};
+const bg={red:'var(--red)',yel:'var(--yel)',pink:'var(--pink)',ink:'var(--ink)',wht:'#fff'};
+const artBg=c=>c==='ink'?'var(--yel)':bg[c];
+
+const GIFTS=[
+ {id:'g-nudge',t:'The Nudge',p:35,c:'yel',d:'A gentle first step.',l:['Any 1–2 spark experience for one','Dare card by email or post','Valid 24 months']},
+ {id:'g-dare',t:'The Dare',p:60,c:'red',flag:'Our pick',d:'Our classic. You choose the dare.',l:['One experience up to £60','A personalised "We dare you" card','Free date swaps']},
+ {id:'g-double',t:'The Double Dare',p:110,c:'pink',d:'Two places, so they can drag a friend along.',l:['Two places on the same experience','Up to £55 each','Great for couples and best mates']},
+ {id:'g-mystery',t:'Mystery Thursday',p:75,c:'wht',d:'We choose. They find out on a Thursday at 9am.',l:['They tell us how brave they feel','A reveal email on Thursday morning','One free swap if it\'s not for them']},
+ {id:'g-season',t:'The Brave Season',p:180,c:'yel',d:'A new first every month, for three months.',l:['Three experiences up to £60 each','A Brave Passport starter pack','The best "new year, new me" gift']},
+ {id:'g-team',t:'Team Brave',p:0,c:'pink',d:'Groups of 8 or more: work socials, birthdays, hens and stags with a difference.',l:['From £30 per person','Private sessions on request','One invoice for the lot']},
+];
+
+/* ---------- state ---------- */
+let area=store.get('area','London');
+let bag=store.get('bag',[]);
+let saved=store.get('saved',[]);
+let user=store.get('user',null);
+let browse={cats:[],nerve:0,solo:false,city:'',max:999,sort:'thu',q:''};
+
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const nerveHTML=n=>`<span class="nerve" aria-label="Nerve level ${n} of 5">${[1,2,3,4,5].map(i=>`<svg class="${i<=n?'on':''}"><use href="#spark"/></svg>`).join('')}</span>`;
+const inArea=()=>{const l=X.filter(e=>e.city===area);return l.length?l:X};
+
+/* ---------- cards ---------- */
+function card(e){
+ const c=catOf(e.cat),on=saved.includes(e.id);
+ return `<article class="card"><div class="art" style="background:${artBg(c.c)}"><span class="when">${esc(e.when)}</span>
+ <button class="heart" data-save="${e.id}" aria-pressed="${on}" aria-label="Save ${esc(e.t)}">${ico('heart')}</button>${ico(e.cat)}</div>
+ <div class="body"><span class="small mute">${esc(e.city)} · ${esc(e.area)}</span><h3><a class="t" href="#e-${e.id}">${esc(e.t)}</a></h3>
+ <div class="row">${nerveHTML(e.n)}${e.solo?'<span class="tag">Solo-friendly</span>':''}</div>
+ <div class="row" style="margin-top:auto"><span class="price">${gbp(e.price)}</span><button class="btn sm" data-add="${e.id}">Book</button></div></div></article>`;
+}
+function renderTiles(){
+ $('#catTiles').innerHTML=CATS.map(c=>`<a class="tile c-${c.c}" href="#experiences" data-cat="${c.id}">${ico(c.id)}<div><p class="disp">${esc(c.label)}</p><span class="n">${X.filter(e=>e.cat===c.id).length} experience${X.filter(e=>e.cat===c.id).length===1?'':'s'}</span></div></a>`).join('')+
+ `<button class="tile c-ink" id="surprise">${ico('random')}<div><p class="disp">Surprise me</p><span class="n">Roll the dice</span></div></button>`;
+ $('#footCats').innerHTML=CATS.slice(0,7).map(c=>`<li><a href="#experiences" data-cat="${c.id}">${esc(c.label)}</a></li>`).join('');
+}
+function renderHome(){
+ $('#homeArea').textContent=area;
+ const l=inArea().slice().sort((a,b)=>(b.when.startsWith('Thu'))-(a.when.startsWith('Thu'))).slice(0,6);
+ $('#homeCards').innerHTML=(X.some(e=>e.city===area)?'':`<div class="empty" style="grid-column:1/-1"><b>We're launching in ${esc(area)} soon.</b> Here's what's on elsewhere in the meantime.</div>`)+l.map(card).join('');
+ $('#dareNerve').innerHTML=nerveHTML(5).replace(/^<span[^>]*>|<\/span>$/g,'');
+}
+
+/* ---------- natural-language search ---------- */
+function parseQ(q){
+ const s=q.toLowerCase(),f={cats:[],city:'',max:999,nerve:0,solo:false,thu:false,words:[]};
+ CITIES.forEach(c=>{if(s.includes(c.toLowerCase()))f.city=c});
+ const m=s.match(/(?:under|less than|below|max|up to)\s*£?\s*(\d+)/)||s.match(/£\s*(\d+)/);if(m)f.max=+m[1];
+ if(/cheap|budget|skint/.test(s)&&f.max===999)f.max=20;
+ CATS.forEach(c=>{if(c.k.split(' ').some(w=>w.length>2&&new RegExp('\\b'+w).test(s)))f.cats.push(c.id)});
+ if(/scary|terrif|adrenaline|extreme|very brave|properly brave|wild/.test(s))f.nerve=4;
+ else if(/chill|relax|calm|gentle|easy|shy|nervous/.test(s))f.nerve=-2;
+ if(/solo|alone|on my own|by myself|meet people/.test(s))f.solo=true;
+ if(/thursday|tonight/.test(s))f.thu=true;
+ if(/loud/.test(s)&&!f.cats.length)f.cats.push('music','comedy');
+ return f;
+}
+function parsedChips(f,el){
+ const p=[];if(f.cats.length)p.push(f.cats.map(c=>catOf(c).label.replace('Try ','')).join(' or '));
+ if(f.city)p.push(f.city);if(f.max<999)p.push('under £'+f.max);if(f.nerve>0)p.push('4+ sparks');if(f.nerve<0)p.push('1–2 sparks');if(f.solo)p.push('solo-friendly');if(f.thu)p.push('Thursdays');
+ el.innerHTML=p.length?`<span>We understood:</span>${p.map(x=>`<span class="p">${esc(x)}</span>`).join('')}`:'';
+}
+function applyQ(q){
+ const f=parseQ(q);browse={cats:f.cats,nerve:f.nerve,solo:f.solo,city:f.city||area,max:f.max,sort:f.thu?'thu':'thu',q,thu:f.thu};
+ location.hash='#experiences';syncFilters();renderBrowse();parsedChips(f,$('#bparsed'));
+}
+
+/* ---------- browse ---------- */
+function syncFilters(){
+ $('#fCats').innerHTML=CATS.map(c=>`<button class="chip" data-fc="${c.id}" aria-pressed="${browse.cats.includes(c.id)}">${esc(c.label.replace('Try ',''))}</button>`).join('');
+ $('#fNerve').innerHTML=[[0,'Any'],[-2,'Gently brave (1–2)'],[3,'Properly brave (3)'],[4,'Very brave (4–5)']].map(([v,l])=>`<button class="chip" data-fn="${v}" aria-pressed="${browse.nerve===v}">${l}</button>`).join('');
+ $('#fCity').innerHTML=['All areas',...CITIES].map(c=>`<option ${c===(browse.city||'All areas')?'selected':''}>${c}</option>`).join('');
+ $('#fMax').value=String([20,30,50,100].includes(browse.max)?browse.max:999);
+ $('#fSort').value=browse.sort;$('#fSolo').setAttribute('aria-pressed',browse.solo);
+}
+function renderBrowse(){
+ let l=X.filter(e=>(!browse.cats.length||browse.cats.includes(e.cat))&&(!browse.city||browse.city==='All areas'||e.city===browse.city)&&e.price<=browse.max&&(!browse.solo||e.solo)
+  &&(browse.nerve===0||(browse.nerve<0?e.n<=2:browse.nerve===3?e.n===3:e.n>=4))&&(!browse.thu||e.when.startsWith('Thu')));
+ const s={thu:(a,b)=>(b.when.startsWith('Thu'))-(a.when.startsWith('Thu'))||a.price-b.price,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,nerve:(a,b)=>b.n-a.n}[browse.sort];
+ l.sort(s);
+ $('#resCount').textContent=`${l.length} experience${l.length===1?'':'s'}${browse.city&&browse.city!=='All areas'?' in '+browse.city:''}`;
+ $('#browseCards').innerHTML=l.length?l.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><h3>Nothing matches… yet.</h3><p>Try widening your area or budget, or <a href="#matchmaker">let the Matchmaker pick</a>.</p></div>`;
+}
+
+/* ---------- detail ---------- */
+function renderDetail(id){
+ const e=byId(id);if(!e){$('#detailBody').innerHTML='<p>Experience not found. <a href="#experiences">Browse all</a></p>';return}
+ const c=catOf(e.cat),more=X.filter(x=>x.cat===e.cat&&x.id!==e.id).slice(0,3);
+ document.title=e.t+' | Brave Thursday';
+ $('#detailBody').innerHTML=`<p class="small"><a href="#experiences">← All experiences</a></p><div class="detail"><div>
+ <div class="art" style="background:${artBg(c.c)}">${ico(e.cat)}</div>
+ <span class="tag">${esc(c.label)}</span><h1 style="font-size:clamp(32px,4.5vw,52px);margin-top:10px">${esc(e.t)}</h1>
+ <p class="lead">${esc(e.blurb)}</p>
+ <div class="facts"><div>Nerve rating<b>${nerveHTML(e.n)}</b></div><div>Where<b>${esc(e.area)}, ${esc(e.city)}</b></div><div>How long<b>${esc(e.dur)}</b></div><div>Next session<b>${esc(e.when)}</b></div></div>
+ <h3>What's included</h3><ul><li>Everything you need: kit, materials and safety gear</li><li>A friendly instructor who teaches beginners every week</li><li>A Brave Passport stamp for ${esc(c.label.replace('Try ',''))}</li></ul>
+ <h3>Good to know</h3><ul><li>${e.solo?'Solo-friendly: plenty of people come on their own.':'Best enjoyed with a friend or partner.'}</li><li>Accessibility: tell us your needs when booking and we'll check with the partner.</li><li>Free date swaps up to 72 hours before. <a href="#refunds">Refunds and rebooking</a></li></ul>
+ <p class="tiny mute">Sample listing for the website preview.</p></div>
+ <aside class="panel book"><p class="price" style="font-size:30px;margin:0">${gbp(e.price)}<span class="small mute" style="font-weight:400"> per person</span></p>
+ <div class="field" style="margin-top:14px"><label for="dDate">Date</label><select id="dDate">${nextDates(e.when).map(d=>`<option>${d}</option>`).join('')}</select></div>
+ <div class="field"><label for="dQty">People</label><select id="dQty">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select></div>
+ <button class="btn r full" data-add="${e.id}" data-fromdetail="1">Add to basket</button>
+ <button class="btn o full" style="margin-top:8px" data-giftexp="${e.id}">${ico('gift')}Give it as a Dare</button>
+ <p class="small mute" style="margin:12px 0 0">Price includes VAT and all fees.</p></aside></div>
+ ${more.length?`<h2 style="margin-top:48px">More like this</h2><div class="cards">${more.map(card).join('')}</div>`:''}`;
+}
+function nextDates(when){
+ const days={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0},dw=days[when.slice(0,3)],time=when.slice(4),out=[];
+ const d=new Date();d.setDate(d.getDate()+1);
+ while(out.length<6){if(d.getDay()===dw)out.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+time);d.setDate(d.getDate()+1)}
+ return out;
+}
+
+/* ---------- matchmaker ---------- */
+function mmForm(host,compact){
+ const st={n:2,max:50,who:'solo',city:area};
+ const draw=()=>{host.innerHTML=`<div class="q"><label>How brave are you feeling?</label><div class="chips">${[[1,'Barely'],[2,'A bit'],[3,'Properly'],[4,'Very'],[5,'Give me armour']].map(([v,l])=>`<button class="chip" data-mn="${v}" aria-pressed="${st.n===v}">${l}</button>`).join('')}</div></div>
+ <div class="q"><label>Budget per person</label><div class="chips">${[[20,'Under £20'],[50,'Under £50'],[999,'Whatever it takes']].map(([v,l])=>`<button class="chip" data-mb="${v}" aria-pressed="${st.max===v}">${l}</button>`).join('')}</div></div>
+ <div class="q"><label>Who's coming?</label><div class="chips">${[['solo','Just me'],['date','A date'],['friends','Friends']].map(([v,l])=>`<button class="chip" data-mw="${v}" aria-pressed="${st.who===v}">${l}</button>`).join('')}</div></div>
+ <div class="q"><label for="mmc-${compact?1:2}">Where?</label><select id="mmc-${compact?1:2}" data-mc style="max-width:260px">${CITIES.map(c=>`<option ${c===st.city?'selected':''}>${c}</option>`).join('')}</select></div>
+ <button class="btn y" data-mgo>Match me</button><div class="picks" data-mout style="margin-top:20px" aria-live="polite"></div>`};
+ draw();
+ host.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.mn){st.n=+b.dataset.mn;draw()}else if(b.dataset.mb){st.max=+b.dataset.mb;draw()}else if(b.dataset.mw){st.who=b.dataset.mw;draw()}
+  else if('mgo' in b.dataset){const out=host.querySelector('[data-mout]');let pool=X.filter(e=>e.city===st.city);const note=pool.length?'':`<p class="small">Nothing in ${esc(st.city)} yet, so here are the best matches nearby.</p>`;if(!pool.length)pool=X;
+   const sc=e=>-Math.abs(e.n-st.n)*3-(e.price>st.max?8:0)+(st.who==='solo'&&e.solo?2:0)+(st.who==='date'&&['food','make','dance','theatre'].includes(e.cat)?2:0)+(st.who==='friends'&&['thrill','sport','comedy','music'].includes(e.cat)?2:0)+(e.when.startsWith('Thu')?1:0);
+   const picks=[];pool.slice().sort((a,b)=>sc(b)-sc(a)).forEach(e=>{if(picks.length<3&&!picks.some(p=>p.cat===e.cat))picks.push(e)});
+   out.innerHTML=note+picks.map((e,i)=>`<div class="pick"><div class="sq" style="background:${artBg(catOf(e.cat).c)}">${ico(e.cat)}</div><div><b>${esc(e.t)}</b><div class="why">${esc(why(e,st,i))}</div><div class="small" style="font-weight:700">${gbp(e.price)} · ${esc(e.when)}</div></div><a class="btn sm" href="#e-${e.id}">View</a></div>`).join('');}
+ });
+ host.addEventListener('change',ev=>{if(ev.target.matches('[data-mc]'))st.city=ev.target.value});
+}
+function why(e,st,i){
+ const bits=[];if(e.n===st.n)bits.push('exactly your nerve level');else if(e.n>st.n)bits.push('one notch braver than you said, which is the point');else bits.push('a gentle way in');
+ if(e.price<=st.max)bits.push('in budget');if(st.who==='solo'&&e.solo)bits.push('great on your own');if(st.who==='date'&&['food','make','dance','theatre'].includes(e.cat))bits.push('a brilliant date');if(st.who==='friends'&&['thrill','sport','comedy','music'].includes(e.cat))bits.push('better with mates');
+ return (i===0?'Top match: ':'')+bits.join(', ')+'.';
+}
+
+/* ---------- gifts ---------- */
+function renderGifts(){
+ $('#giftCards').innerHTML=GIFTS.map(g=>`<div class="gift c-${g.c}">${g.flag?`<span class="flag">${g.flag}</span>`:''}<p class="disp">${esc(g.t)}</p><span class="gp">${g.p?gbp(g.p):'From £30pp'}</span><p style="margin:0">${esc(g.d)}</p><ul>${g.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${g.p?`<button class="btn" data-gift="${g.id}">Add to basket</button>`:`<a class="btn" href="#contact">Get a quote</a>`}</div>`).join('');
+ let amt=50;
+ const drawAmts=()=>$('#gcAmts').innerHTML=[25,50,75,100,150].map(a=>`<button class="chip" data-amt="${a}" aria-pressed="${a===amt}">£${a}</button>`).join('');
+ drawAmts();
+ $('#gcAmts').addEventListener('click',e=>{const b=e.target.closest('[data-amt]');if(b){amt=+b.dataset.amt;$('#gcCustom').value='';drawAmts()}});
+ $('#gcAdd').addEventListener('click',()=>{const c=+$('#gcCustom').value;const v=c?c:amt;if(v<20||v>500){toast('Choose an amount between £20 and £500');return}
+  const box=$('#gcDel').value==='box';addItem({id:'giftcard',name:`Gift card ${gbp(v)}${$('#gcTo').value?' for '+$('#gcTo').value:''}`,price:v+(box?4.95:0),qty:1,meta:{box:$('#gcDel').value}})});
+ $('#gfChips').innerHTML=['Loves music','Outdoorsy','Foodie','A bit shy','Thrill-seeker','Arty','Sporty','Needs to relax'].map(t=>`<button class="chip" data-gfc="${t}" aria-pressed="false">${t}</button>`).join('');
+ $('#gfChips').addEventListener('click',e=>{const b=e.target.closest('[data-gfc]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+ $('#gfGo').addEventListener('click',giftFinder);
+}
+function giftFinder(){
+ const txt=$('#gfText').value+' '+$$('#gfChips [aria-pressed=true]').map(b=>b.dataset.gfc).join(' ');
+ const f=parseQ(txt),budget=+$('#gfBudget').value,two=$('#gfFor').value==='two';
+ if(/shy|relax/i.test(txt)&&!f.nerve)f.nerve=-2;if(/thrill/i.test(txt))f.nerve=4;
+ let pool=X.filter(e=>!f.city||e.city===f.city);if(!pool.length)pool=X;
+ const sc=e=>(f.cats.includes(e.cat)?6:0)+(f.nerve<0?(e.n<=2?3:-2):f.nerve>0?(e.n>=4?3:-1):0)+(e.price*(two?2:1)<=budget?3:-5);
+ const picks=[];pool.slice().sort((a,b)=>sc(b)-sc(a)).forEach(e=>{if(picks.length<3&&!picks.some(p=>p.cat===e.cat))picks.push(e)});
+ let pkg=two?GIFTS[2]:f.nerve<0&&budget<=40?GIFTS[0]:budget>=150?GIFTS[4]:!txt.trim()?GIFTS[3]:GIFTS[1];
+ if(pkg.p>budget&&budget<999)pkg=GIFTS[budget<60?0:1];
+ $('#gfOut').innerHTML=`<div class="gift c-${pkg.c}" style="box-shadow:4px 4px 0 var(--ink)"><span class="small" style="font-weight:700">We'd give them</span><p class="disp">${esc(pkg.t)} · ${gbp(pkg.p)}</p><p class="small" style="margin:0">${esc(pkg.d)}</p><button class="btn sm" data-gift="${pkg.id}" style="align-self:start">Add to basket</button></div>
+ <p style="font-weight:700;margin:16px 0 8px">Dares they'd love${f.city?' in '+esc(f.city):''}:</p><div class="picks">${picks.map(e=>`<div class="pick"><div class="sq" style="background:${artBg(catOf(e.cat).c)}">${ico(e.cat)}</div><div><b>${esc(e.t)}</b><div class="small">${gbp(e.price)}${two?' each':''} · ${nerveHTML(e.n)}</div></div><button class="btn sm" data-giftexp="${e.id}">Gift it</button></div>`).join('')}</div>`;
+}
+
+/* ---------- basket ---------- */
+function addItem(it){const ex=bag.find(b=>b.key===(it.key||it.id+(it.date||'')));if(ex)ex.qty+=it.qty;else bag.push({...it,key:it.key||it.id+(it.date||'')});store.set('bag',bag);renderBag();toast('Added to your basket');}
+function renderBag(){
+ const n=bag.reduce((a,b)=>a+b.qty,0);$('#bagCount').hidden=!n;$('#bagCount').textContent=n;
+ if(!bag.length){$('#bagBody').innerHTML=`<div class="empty"><h3>Nothing here yet</h3><p>Go on, try something new.</p><a class="btn r" href="#experiences" data-closebag>Find an experience</a></div>`;$('#bagFoot').innerHTML='';return}
+ $('#bagBody').innerHTML=bag.map((b,i)=>{const e=byId(b.id),c=e?catOf(e.cat).c:'pink';return `<div class="li"><div class="sq" style="background:${artBg(c)}">${ico(e?e.cat:'gift')}</div><div><b>${esc(b.name)}</b>${b.date?`<div class="small mute">${esc(b.date)}</div>`:''}<div class="qty"><button data-qi="${i}" data-d="-1" aria-label="One fewer">−</button><span>${b.qty}</span><button data-qi="${i}" data-d="1" aria-label="One more">+</button></div></div><span class="price" style="font-size:16px">${gbp(b.price*b.qty)}</span></div>`}).join('');
+ const total=bag.reduce((a,b)=>a+b.price*b.qty,0);
+ $('#bagFoot').innerHTML=`<div class="row" style="margin-bottom:12px"><b>Total</b><span class="price">${gbp(total)}</span></div><button class="btn r full" id="checkout">Checkout securely</button><p class="tiny mute" style="margin:8px 0 0;text-align:center">Includes VAT and all fees. Gift codes are applied at checkout.</p>`;
+}
+function checkout(){
+ if(SHOP.domain){const items=bag.map(b=>SHOP.variants[b.id]?SHOP.variants[b.id]+':'+b.qty:'').filter(Boolean).join(',');location.href='https://'+SHOP.domain+'/cart/'+items;return}
+ openModal('Checkout runs on Shopify',`<p>When the store is connected, this button takes customers to Shopify's secure checkout, with Apple Pay, Google Pay and gift codes.</p>${user?`<p>For this preview, you can complete a demo booking. It'll appear in your account and stamp your Brave Passport.</p><button class="btn r" id="demoBook">Complete demo booking</button>`:`<p><a href="#login" data-closeall>Log in</a> to try a demo booking and see your Brave Passport fill up.</p>`}`);
+}
+
+/* ---------- account ---------- */
+function renderAccount(){
+ if(!user){location.hash='#login';return}
+ const bookings=store.get('bookings',[]),stamps=[...new Set(bookings.map(b=>byId(b.id)?.cat).filter(Boolean))];
+ const tab=store.get('acctTab','bookings');
+ const tried=stamps,last=bookings.length?byId(bookings[bookings.length-1].id):null;
+ const next=(()=>{const lvl=last?Math.min(5,last.n+1):2;let l=X.filter(e=>(e.city===area)&&!tried.includes(e.cat));if(!l.length)l=X.filter(e=>!tried.includes(e.cat));return l.sort((a,b)=>Math.abs(a.n-lvl)-Math.abs(b.n-lvl))[0]})();
+ $('#acctBody').innerHTML=`<div class="head"><div><h1 style="font-size:44px;margin:0">Hi ${esc(user.name)} ✷</h1><p class="mute" style="margin:0">${esc(user.email)}</p></div><button class="btn o sm" id="logout">Log out</button></div>
+ ${next?`<div class="panel" style="background:var(--yel);color:var(--ink);border:3px solid var(--ink);margin-bottom:22px"><span class="ai" style="background:var(--ink);color:#fff"><svg><use href="#spark"/></svg>Your Thursday Drop</span><h3 style="margin-top:10px">This week's dare: ${esc(next.t)}</h3><p style="margin:0 0 12px">${last?`Last time you tried ${esc(catOf(last.cat).label.replace('Try ','').toLowerCase())} at ${last.n} spark${last.n>1?'s':''}. Ready for something new at ${next.n}?`:'Picked for you in '+esc(area)+'. You haven\'t tried '+esc(catOf(next.cat).label.replace('Try ','').toLowerCase())+' yet.'}</p><a class="btn sm" href="#e-${next.id}">See the dare</a></div>`:''}
+ <div class="tabs" role="tablist">${[['bookings','Bookings'],['passport','Brave Passport'],['saved','Saved'],['gifts','Gifts'],['details','Details']].map(([k,l])=>`<button class="chip" data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div><div id="tabBody"></div>`;
+ const tb=$('#tabBody');
+ if(tab==='bookings')tb.innerHTML=bookings.length?`<div class="cards">${bookings.map(b=>{const e=byId(b.id);return e?`<div class="card"><div class="body"><span class="tag">Ref ${esc(b.ref)}</span><h3>${esc(e.t)}</h3><p class="small mute" style="margin:0">${esc(b.date||e.when)} · ${b.qty} ${b.qty>1?'people':'person'}</p><div class="row"><button class="btn sm o" data-swap>Swap date</button><a class="btn sm o" href="#refunds">Cancel</a></div></div></div>`:''}).join('')}</div>`:`<div class="empty"><h3>No bookings yet</h3><p>Your first brave thing is waiting.</p><a class="btn r" href="#experiences">Find something</a></div>`;
+ if(tab==='passport')tb.innerHTML=`<p>${stamps.length} of ${CATS.length} stamps collected. Collect 5 for a free upgrade. Fill the lot for a free experience on us.</p><div class="stamps">${CATS.map(c=>`<div class="stamp ${stamps.includes(c.id)?'got':''}">${ico(c.id)}<span>${esc(c.label.replace('Try ',''))}</span></div>`).join('')}</div>`;
+ if(tab==='saved'){const l=X.filter(e=>saved.includes(e.id));tb.innerHTML=l.length?`<div class="cards">${l.map(card).join('')}</div>`:'<div class="empty">Tap the heart on any experience to save it here.</div>'}
+ if(tab==='gifts')tb.innerHTML=`<div class="grid2"><div class="panel"><h3>Got a gift?</h3><p>Redeem a Dare or gift card code.</p><a class="btn" href="#redeem">Redeem</a></div><div class="panel"><h3>Send a gift</h3><p>Dares from £35, delivered on any date you like.</p><a class="btn r" href="#gifts">Shop gifts</a></div></div>`;
+ if(tab==='details')tb.innerHTML=`<form class="panel" id="detForm" style="max-width:560px"><div class="field"><label for="dn">Name</label><input id="dn" value="${esc(user.name)}"></div><div class="field"><label for="da">Your area</label><select id="da">${CITIES.map(c=>`<option ${c===area?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label><input type="checkbox" id="dm" ${user.mkt?'checked':''} style="width:auto;min-height:0;margin-right:8px">Send me the Thursday Drop</label></div><button class="btn" type="submit">Save</button></form>`;
+}
+
+/* ---------- partner dashboard ---------- */
+function renderPartner(){
+ if(!store.get('partner',null)){location.hash='#partner-login';return}
+ const rows=[['Thu 4 Dec','7:00pm','Salsa for total beginners','18 / 20','BT-4821'],['Thu 11 Dec','7:00pm','Salsa for total beginners','12 / 20','BT-4907'],['Sat 13 Dec','2:00pm','Salsa: next steps','6 / 16','BT-4950']];
+ $('#pdBody').innerHTML=`<div class="head"><div><span class="tag">Partner dashboard</span><h1 style="font-size:40px;margin:10px 0 0">Shoreditch Salsa Club</h1></div><button class="btn o sm" id="plogout">Log out</button></div>
+ <p class="tiny mute">Sample data for the website preview.</p>
+ <div class="kpis"><div>Bookings this week<b>30</b></div><div>Revenue this month<b>£1,860</b></div><div>Next payout<b>£1,302</b><span class="small">Fri 12 Dec</span></div><div>Gift redemptions<b>7</b></div></div>
+ <div class="grid2" style="align-items:start"><div class="panel"><h3>Upcoming sessions</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Time</th><th>Experience</th><th class="num">Booked</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="num">${r[3]}</td></tr>`).join('')}</tbody></table></div>
+ <h3 style="margin-top:22px">Check in a customer</h3><form id="checkin" class="row" style="flex-wrap:nowrap"><label for="ciCode" style="position:absolute;left:-9999px">Booking code</label><input id="ciCode" placeholder="Booking code, e.g. BT-4821"><button class="btn" type="submit">Check in</button></form><div id="ciOut" class="small" style="margin-top:8px" aria-live="polite"></div></div>
+ <div class="panel"><span class="ai"><svg><use href="#spark"/></svg>AI listing writer</span><h3 style="margin-top:10px">Create a new listing</h3><div class="field"><label for="lwWhat">Describe it in a sentence</label><textarea id="lwWhat" placeholder="Beginner bachata class, Thursdays 8pm, 90 minutes, no partner needed"></textarea></div><div class="grid2"><div class="field"><label for="lwPrice">Your price (£)</label><input id="lwPrice" type="number" inputmode="numeric" placeholder="15"></div><div class="field"><label for="lwCity">City</label><select id="lwCity">${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></div></div><button class="btn r full" id="lwGo">Write my listing</button><div id="lwOut" style="margin-top:14px" aria-live="polite"></div><p class="tiny mute">Preview: drafts use templates here and an AI model when live.</p></div></div>`;
+}
+function listingWriter(){
+ const t=$('#lwWhat').value.trim();if(!t){toast('Describe your experience first');return}
+ const f=parseQ(t),cat=f.cats[0]||'make',price=+$('#lwPrice').value||0;
+ const n=/trapeze|joust|skydiv|axe|stand-?up|wild swim|kayak/i.test(t)?4:/class|beginner|taster/i.test(t)?2:3;
+ const name=t.split(/[,.]/)[0].replace(/^./,c=>c.toUpperCase());
+ const comps=X.filter(e=>e.cat===cat).map(e=>e.price),avg=comps.length?Math.round(comps.reduce((a,b)=>a+b,0)/comps.length):30;
+ const dur=(t.match(/(\d+)\s*(min|minutes|hour|hours|hr|hrs)/i)||[])[0]||'about 90 minutes';
+ $('#lwOut').innerHTML=`<div class="panel" style="background:var(--tint);border:0"><p class="small" style="font-weight:700;margin:0">Suggested title</p><h3>Try ${esc(name.toLowerCase())}</h3><p class="small" style="font-weight:700;margin:0">Suggested description</p><p>Never done it before? Perfect. In ${esc(dur)}, a friendly instructor takes you from total beginner to actually enjoying it. Everything you need is provided, solo bookers are very welcome, and nobody's watching but you.</p><p class="small" style="margin:0"><b>Nerve rating:</b> ${nerveHTML(n)} · <b>Category:</b> ${esc(catOf(cat).label)}</p><p class="small"><b>Price guide:</b> similar first-timer experiences on Brave Thursday average £${avg}.${price?` Your £${price} is ${price<avg*0.85?'great value, so expect it to fill fast':price>avg*1.2?'on the premium side, so make sure the listing explains why':'right in the sweet spot'}.`:''}</p><button class="btn sm" id="lwSave">Submit for review</button></div>`;
+}
+
+/* ---------- help bot ---------- */
+const FAQ=[
+ ['refund cancel money back','Can I cancel or get a refund?','Cancel more than 7 days before for a full refund. Inside 7 days you can swap dates for free (up to 72 hours before) or take account credit. If we or the partner cancel, you get a full refund or a new date. Full details: Refunds and rebooking.'],
+ ['swap change date rebook move','Can I change my date?','Yes. Free date swaps up to 72 hours before your experience, subject to availability. Go to Your account, then Bookings, then Swap date.'],
+ ['gift expire valid voucher card dare','How long do gifts last?','Gift cards and Dares are valid for 24 months from purchase. They can be used on any experience, and you pay the difference if it costs more.'],
+ ['redeem code','How do I redeem a gift?','Go to Redeem a gift, enter your BRAVE- code and pick your experience and date. Any leftover balance stays on the card.'],
+ ['nerve spark rating brave','What is the Nerve rating?','One to five sparks showing how far out of your comfort zone something goes. One is gentle (think pottery), five is full armour on a horse. It\'s a fun guide, not a safety rating.'],
+ ['solo alone own','Can I come on my own?','Absolutely. Look for the Solo-friendly tag. Lots of people come alone, and instructors are great at mixing groups.'],
+ ['age kid child under 18','Are there age limits?','Each listing shows its own age limits. Accounts are for over-18s, but parents and guardians can book for kids where an experience allows it.'],
+ ['access wheelchair disab','Is it accessible?','Every listing has an accessibility section. Tell us your needs when you book and we\'ll check with the partner before you pay.'],
+ ['partner host list business teach','How do I list my experience?','Head to For partners and apply. It\'s free to list, and we only take a commission when you get a booking.'],
+ ['weather rain','What if the weather is bad?','If the partner cancels for weather or safety, you get a new date or a full refund.'],
+ ['passport stamp','What is the Brave Passport?','You get a stamp for each new category you try. Collect 5 for a free upgrade, and fill the passport for a free experience on us.'],
+ ['contact human email phone','How do I contact you?','Email hello@bravethursday.com or use the contact form. We reply within one working day.'],
+];
+function botReply(q){const s=q.toLowerCase();let best=null,bs=0;FAQ.forEach(f=>{const sc=f[0].split(' ').filter(w=>s.includes(w)).length;if(sc>bs){bs=sc;best=f}});
+ return best?best[2]:'Good question, and I\'m not sure. A human will know: email hello@bravethursday.com and we\'ll reply within one working day.'}
+function say(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;$('#msgs').appendChild(d);$('#msgs').scrollTop=1e6}
+
+/* ---------- modals / drawers ---------- */
+function openModal(t,html){$('#infoT').textContent=t;$('#infoB').innerHTML=html;$('#infoModal').classList.add('on');$('#scrim').classList.add('on')}
+function closeAll(){$$('.modal.on,.drawer.on').forEach(m=>m.classList.remove('on'));$('#scrim').classList.remove('on')}
+function openBag(){renderBag();$('#bag').classList.add('on');$('#scrim').classList.add('on')}
+function setArea(c){area=c;store.set('area',c);$('#areaName').textContent=c;renderHome();closeAll();toast('Showing experiences in '+c)}
+
+/* ---------- router ---------- */
+const TITLES={home:'Brave Thursday | Try something new',experiences:'Experiences',gifts:'Gifts',matchmaker:'Matchmaker',redeem:'Redeem a gift',login:'Log in',account:'Your account',partners:'For partners','partner-login':'Partner login','partner-dashboard':'Partner dashboard',about:'About us',help:'Help',contact:'Contact',terms:'Terms and conditions',privacy:'Privacy policy',cookies:'Cookie policy',refunds:'Refunds and rebooking','partner-terms':'Partner terms',accessibility:'Accessibility',brand:'Brand kit',launch:'Launch kit'};
+const ANCHORS={packages:'gifts',finder:'gifts',apply:'partners'};
+function route(){
+ let h=location.hash.slice(1)||'home';
+ if(ANCHORS[h]){const el=$('#'+h);show(ANCHORS[h]);setTimeout(()=>el&&el.scrollIntoView(),30);return}
+ if(h==='main')return;
+ if(h.startsWith('e-')){show('detail');renderDetail(h.slice(2));return}
+ if(!TITLES[h])h='home';
+ show(h);
+ if(h==='experiences')renderBrowse();if(h==='account')renderAccount();if(h==='partner-dashboard')renderPartner();
+ if(h==='login'&&user){location.hash='#account';return}
+ if(h==='partner-login'&&store.get('partner',null)){location.hash='#partner-dashboard';return}
+}
+function show(v){
+ $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ $$('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
+ document.title=v==='home'?TITLES.home:(TITLES[v]||'Brave Thursday')+' | Brave Thursday';
+ $('#mnav').classList.remove('open');window.scrollTo(0,0);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('a,button');if(!t)return;
+ if(t.dataset.cat){browse={cats:[t.dataset.cat],nerve:0,solo:false,city:area,max:999,sort:'thu',q:''};$('#bparsed').innerHTML='';syncFilters();renderBrowse()}
+ if(t.dataset.q){e.preventDefault();applyQ(t.dataset.q)}
+ if(t.dataset.jump){e.preventDefault();location.hash='#'+t.dataset.jump}
+ if(t.id==='surprise'){const r=inArea()[Math.floor(Math.random()*inArea().length)];location.hash='#e-'+r.id}
+ if(t.dataset.save){const id=t.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store.set('saved',saved);$$(`[data-save="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',saved.includes(id)));toast(saved.includes(id)?'Saved to your account':'Removed from saved')}
+ if(t.dataset.add){const ex=byId(t.dataset.add),fd=t.dataset.fromdetail;addItem({id:ex.id,name:ex.t,price:ex.price,qty:fd?+$('#dQty').value:1,date:fd?$('#dDate').value:nextDates(ex.when)[0]});if(!fd)openBag()}
+ if(t.dataset.gift){const g=GIFTS.find(x=>x.id===t.dataset.gift);addItem({id:g.id,name:'Gift: '+g.t,price:g.p,qty:1});openBag()}
+ if(t.dataset.giftexp){const ex=byId(t.dataset.giftexp);addItem({id:ex.id,key:'gift-'+ex.id,name:'Gift Dare: '+ex.t,price:ex.price,qty:1,date:'Recipient picks the date (valid 24 months)'});openBag()}
+ if(t.dataset.qi!==undefined){const i=+t.dataset.qi;bag[i].qty+=+t.dataset.d;if(bag[i].qty<1)bag.splice(i,1);store.set('bag',bag);renderBag()}
+ if(t.matches('[data-close]')||t.matches('[data-closebag]')||t.matches('[data-closeall]'))closeAll();
+ if(t.id==='checkout')checkout();
+ if(t.id==='demoBook'){const bk=store.get('bookings',[]);bag.filter(b=>byId(b.id)&&!b.key.startsWith('gift-')).forEach(b=>bk.push({id:b.id,qty:b.qty,date:b.date,ref:'BT-'+Math.floor(1000+Math.random()*9000)}));store.set('bookings',bk);bag=[];store.set('bag',bag);renderBag();closeAll();store.set('acctTab','passport');location.hash='#account';renderAccount();toast('Booked! Passport stamped ✷')}
+ if(t.dataset.tab){store.set('acctTab',t.dataset.tab);renderAccount()}
+ if(t.id==='logout'){user=null;store.set('user',null);$('#acctLabel').textContent='Log in';location.hash='#home'}
+ if(t.id==='plogout'){store.set('partner',null);location.hash='#partner-login'}
+ if(t.dataset.swap!==undefined)openModal('Swap your date','<p>Pick any available date up to 72 hours before your current booking, free of charge. When live, this opens the booking calendar.</p>');
+ if(t.id==='lwGo')listingWriter();
+ if(t.id==='lwSave')toast('Sent to the Brave Thursday team for review');
+ if(t.dataset.ck){store.set('cookies',t.dataset.ck);$('#cookie').classList.remove('on');toast(t.dataset.ck==='all'?'Thanks! All cookies on':'Essential cookies only')}
+ if(t.id==='cookieManage')$('#cookie').classList.add('on');
+});
+$('#scrim').addEventListener('click',closeAll);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('#bot').classList.remove('on')}});
+$('#bagBtn').addEventListener('click',openBag);
+$('#menuBtn').addEventListener('click',()=>{const o=$('#mnav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
+const openArea=()=>{$('#areaChips').innerHTML=CITIES.map(c=>`<button class="chip" data-city="${c}" aria-pressed="${c===area}">${c}</button>`).join('');$('#areaModal').classList.add('on');$('#scrim').classList.add('on')};
+$('#areaBtn').addEventListener('click',openArea);$('#homeAreaBtn').addEventListener('click',openArea);
+$('#areaChips').addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(b)setArea(b.dataset.city)});
+$('#heroSearch').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();parsedChips(parseQ(q),$('#parsed'));$('#bq').value=q;applyQ(q)});
+$('#browseSearch').addEventListener('submit',e=>{e.preventDefault();applyQ($('#bq').value.trim())});
+$('#fCats').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;const c=b.dataset.fc;browse.cats=browse.cats.includes(c)?browse.cats.filter(x=>x!==c):[...browse.cats,c];syncFilters();renderBrowse()});
+$('#fNerve').addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;browse.nerve=+b.dataset.fn;syncFilters();renderBrowse()});
+$('#fCity').addEventListener('change',e=>{browse.city=e.target.value;renderBrowse()});
+$('#fMax').addEventListener('change',e=>{browse.max=+e.target.value;renderBrowse()});
+$('#fSort').addEventListener('change',e=>{browse.sort=e.target.value;renderBrowse()});
+$('#fSolo').addEventListener('click',()=>{browse.solo=!browse.solo;syncFilters();renderBrowse()});
+$('#dropForm').addEventListener('submit',e=>{e.preventDefault();toast("You're in. See you Thursday at 9am ✷");e.target.reset()});
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();$('#lSent').textContent=$('#lEmail').value;$('#lStep1').hidden=true;$('#lStep2').hidden=false;$('#lCode').focus()});
+$('#lVerify').addEventListener('click',()=>{if(!/^\d{6}$/.test($('#lCode').value)){toast('Enter the 6-digit code');return}const em=$('#lEmail').value;user={email:em,name:em.split('@')[0].replace(/[^a-z]/gi,' ').trim().replace(/^./,c=>c.toUpperCase())||'there',mkt:true};store.set('user',user);$('#acctLabel').textContent='Account';$('#lStep1').hidden=false;$('#lStep2').hidden=true;location.hash='#account'});
+$('#pLogin').addEventListener('submit',e=>{e.preventDefault();store.set('partner',{email:$('#pEmail').value});location.hash='#partner-dashboard'});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='checkin'){e.preventDefault();const v=$('#ciCode').value.trim().toUpperCase();$('#ciOut').textContent=v?(/^BT-\d{4}$/.test(v)?'✓ '+v+' checked in. Their Passport stamp is on its way.':'That code doesn\'t look right. Booking codes look like BT-1234.'):'Enter a booking code.'}
+ if(e.target.id==='detForm'){e.preventDefault();user.name=$('#dn').value||user.name;user.mkt=$('#dm').checked;store.set('user',user);setArea($('#da').value);renderAccount()}
+});
+$('#redeemForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#rcode').value.trim().toUpperCase();$('#rOut').innerHTML=v==='BRAVE-DEMO-2026'?'<p><b>Nice! This is a £60 Dare.</b> Pick any experience up to £60.</p><a class="btn" href="#experiences">Choose my experience</a>':'<p>We couldn\'t find that code. Check for typos, or email hello@bravethursday.com.</p>'});
+$('#applyForm').addEventListener('submit',e=>{e.preventDefault();$('#aOut').innerHTML='<b>Thanks! We\'ll be in touch within 3 working days.</b>';e.target.reset()});
+$('#contactForm').addEventListener('submit',e=>{e.preventDefault();$('#cOut').innerHTML='<b>Message received. We\'ll reply within one working day.</b>';e.target.reset()});
+$('#botBtn').addEventListener('click',()=>{const b=$('#bot'),o=b.classList.toggle('on');$('#botBtn').setAttribute('aria-expanded',o);if(o&&!$('#msgs').children.length)say('Hi! I\'m Brave, the Brave Thursday helper. Ask me about refunds, date swaps, gifts, the Nerve rating, or anything else.','b');if(o)$('#botIn').focus()});
+$('#botClose').addEventListener('click',()=>$('#bot').classList.remove('on'));
+$('#botForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#botIn').value.trim();if(!q)return;say(q,'u');$('#botIn').value='';setTimeout(()=>say(botReply(q),'b'),350)});
+window.addEventListener('hashchange',route);
+
+/* ---------- boot ---------- */
+$('#faq').innerHTML=FAQ.map(f=>`<details><summary>${esc(f[1])}</summary><p>${esc(f[2])}</p></details>`).join('');
+$('#brandLogos').innerHTML=[['logo-primary','Primary','#fff'],['logo-on-red','On red','#FF4A1C'],['logo-on-ink','On ink','#17120F'],['logo-horizontal','Horizontal','#fff'],['logo-no-tagline','No tagline','#fff'],['app-icon','App icon','#fff'],['app-icon-ink','App icon (ink)','#fff'],['logo-horizontal-white','Horizontal white','#17120F']].map(([f,l,b])=>`<figure><a href="assets/${f}.svg" target="_blank" rel="noopener"><img src="assets/${f}.svg" alt="Brave Thursday logo, ${l}" style="background:${b}"></a><figcaption><b>${l}</b><span>SVG</span></figcaption></figure>`).join('');
+$('#areaName').textContent=area;if(user)$('#acctLabel').textContent='Account';
+renderTiles();renderHome();renderGifts();syncFilters();renderBag();
+mmForm($('#mmHome'),true);mmForm($('#mmFull'),false);
+if(!store.get('cookies',null))$('#cookie').classList.add('on');
+const words=['a musical.','jousting.','salsa.','pottery.','the trapeze.','stand-up.','DJing.','something new.'];let wi=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!$('[data-view=home]').classList.contains('on'))return;wi=(wi+1)%words.length;const r=$('#rot');r.textContent=words[wi];r.classList.remove('flip');void r.offsetWidth;r.classList.add('flip')},2200);
+route();
+}
+</script>
+</body>
+</html>
